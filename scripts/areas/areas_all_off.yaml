@@ -196,7 +196,7 @@ areas_all_off:
                       entity_id: "{{ repeat.item }}"
                     data:
                       device: aircon
-                      command: false
+                      command: "off"
 
         - if:
             - condition: template
