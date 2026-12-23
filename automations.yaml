@@ -894,14 +894,16 @@
           direction: colder
           remote_entity: remote.jeff_office_wi_fi_universal_remote
           remote_device: aircon
+          command_low: 18_fan5
           command_medium: 21_fan3
+          command_high: 24_fan1
       button_1_double:
       - action: remote.send_command
         target:
           entity_id: remote.jeff_office_wi_fi_universal_remote
         data:
           device: aircon
-          command: false
+          command: 'off'
       button_2_single:
       - action: script.paw_aircon_adjust_level
         data:
@@ -910,14 +912,16 @@
           direction: warmer
           remote_entity: remote.jeff_office_wi_fi_universal_remote
           remote_device: aircon
+          command_low: 18_fan5
           command_medium: 21_fan3
+          command_high: 24_fan1
       button_2_double:
       - action: remote.send_command
         target:
           entity_id: remote.jeff_office_wi_fi_universal_remote
         data:
           device: aircon
-          command: false
+          command: 'off'
       button_3_single:
         action: script.toggle_non_decoupled_fan
         data:
@@ -999,7 +1003,6 @@
   use_blueprint:
     path: custom/aircon_3_level_controller.yaml
     input:
-      climate_entity: climate.jeff_office
       level_helper: input_number.jeff_office_aircon_level
       remote_entity: remote.jeff_office_wi_fi_universal_remote
 - id: '1786536660500'
@@ -1017,14 +1020,16 @@
           direction: colder
           remote_entity: remote.en_office_wi_fi_universal_remote
           remote_device: aircon
+          command_low: 18_fan5
           command_medium: 21_fan3
+          command_high: 24_fan1
       button_1_double:
       - action: remote.send_command
         target:
           entity_id: remote.en_office_wi_fi_universal_remote
         data:
           device: aircon
-          command: false
+          command: 'off'
       button_2_single:
       - action: script.paw_aircon_adjust_level
         data:
@@ -1033,14 +1038,16 @@
           direction: warmer
           remote_entity: remote.en_office_wi_fi_universal_remote
           remote_device: aircon
+          command_low: 18_fan5
           command_medium: 21_fan3
+          command_high: 24_fan1
       button_2_double:
       - action: remote.send_command
         target:
           entity_id: remote.en_office_wi_fi_universal_remote
         data:
           device: aircon
-          command: false
+          command: 'off'
       button_3_single:
       - action: script.toggle_non_decoupled_fan
         data:
@@ -1071,7 +1078,6 @@
   use_blueprint:
     path: custom/aircon_3_level_controller.yaml
     input:
-      climate_entity: climate.aircon_en_office
       level_helper: input_number.en_office_aircon_level
       remote_entity: remote.en_office_wi_fi_universal_remote
       remote_device: aircon
