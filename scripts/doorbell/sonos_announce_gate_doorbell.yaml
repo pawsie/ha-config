@@ -1,0 +1,16 @@
+sonos_announce_someone_pressed_gate_doorbell:
+  alias: Sonos announce someone pressed gate doorbell
+  mode: single
+  sequence:
+  - target:
+      entity_id: tts.google_translate_en_com
+    data:
+      media_player_entity_id:
+      - media_player.living_room_ceiling_speaker
+      - media_player.toilet_mbr
+      - media_player.kitchen
+      - media_player.ping_pong_area
+      - media_player.mbr_sound_bar
+      - media_player.sonos_movie_room_sound_bar
+      message: Someone pressed the gate doorbell.
+    action: tts.speak

@@ -1,0 +1,102 @@
+set_non_decoupled_fan_speed:
+  alias: Set Non-Decoupled Fan Speed
+  description:
+    "Reusable script for controlling a smart fan powered through a non-decoupled
+    relay.
+
+    Speed 0 turns off the relay while preserving the remembered speed. Speeds 1–3
+    update the helper, restore relay power if needed, wait for the fan to reconnect,
+    and set the requested percentage.
+
+    "
+  mode: parallel
+  max: 10
+  fields:
+    fan_entity:
+      name: Fan Entity
+      required: true
+      selector:
+        entity:
+          domain: fan
+    power_switch:
+      name: Power Switch
+      description: Relay supplying power to the fan.
+      required: true
+      selector:
+        entity:
+          domain: switch
+    speed_helper:
+      name: Speed Helper
+      description: Input number storing the remembered speed.
+      required: true
+      selector:
+        entity:
+          domain: input_number
+    speed:
+      name: Speed
+      description: Dashboard speed level from 0 to 3.
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 3
+          step: 1
+    percentage:
+      name: Percentage
+      description: Fan percentage corresponding to the selected speed.
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+  sequence:
+    - variables:
+        requested_speed: "{{ speed | int(0) }}"
+        requested_percentage: "{{ percentage | int(0) }}"
+        relay_was_off: "{{ is_state(power_switch, 'off') }}"
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: "{{ requested_percentage == 0 }}"
+          sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: "{{ power_switch }}"
+      default:
+        - action: input_number.set_value
+          target:
+            entity_id: "{{ speed_helper }}"
+          data:
+            value: "{{ requested_speed }}"
+        - if:
+            - condition: template
+              value_template: "{{ relay_was_off }}"
+          then:
+            - action: switch.turn_on
+              target:
+                entity_id: "{{ power_switch }}"
+            - wait_template:
+                "{{ states(fan_entity) not in\n   ['unavailable', 'unknown',
+                'none'] }}\n"
+              timeout: 00:00:15
+              continue_on_timeout: false
+            - delay:
+                milliseconds: 300
+            - action: fan.turn_on
+              target:
+                entity_id: "{{ fan_entity }}"
+            - delay:
+                milliseconds: 200
+        - if:
+            - condition: template
+              value_template: "{{ is_state(fan_entity, 'off') }}"
+          then:
+            - action: fan.turn_on
+              target:
+                entity_id: "{{ fan_entity }}"
+        - action: fan.set_percentage
+          target:
+            entity_id: "{{ fan_entity }}"
+          data:
+            percentage: "{{ requested_percentage }}"

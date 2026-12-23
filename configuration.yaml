@@ -1,0 +1,58 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include_dir_merge_named scripts/
+scene: !include scenes.yaml
+camera: !include cameras.yaml
+stream:
+ffmpeg:
+alert2:
+
+binary_sensor:
+  - platform: hikvision
+    host: 192.168.1.251
+    username: admin
+    password: Kirin0275
+  - platform: hikvision
+    host: 192.168.1.250
+    username: admin
+    password: Admin123
+
+homeassistant:
+  allowlist_external_dirs:
+    - "/media"
+    - "/config"
+
+template:
+  - trigger:
+      - platform: event
+        event_type: browser_mod_navigate
+    sensor:
+      - name: "Browser Path"
+        state: "{{ trigger.event.data.path }}"
+
+  - !include fans.yaml
+
+logger:
+  default: warning
+  logs:
+    homeassistant.components.daikin: debug
+    pydaikin: debug
+
+lovelace:
+  mode: storage
+
+  dashboards:
+
+
+    jeks-lounge:
+      mode: yaml
+      title: Jeks Lounge
+      icon: mdi:sofa
+      show_in_sidebar: true
+      filename: dashboards/shelly-jeks-lounge.yaml

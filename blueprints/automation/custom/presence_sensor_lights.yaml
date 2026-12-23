@@ -1,0 +1,66 @@
+blueprint:
+  name: FP300 - Motion On, Presence Off
+  description: >
+    Turns on a selected switch when the FP300 PIR detects movement.
+    Turns off the switch immediately when FP300 presence becomes off.
+    The FP300 absence delay setting determines how quickly presence
+    changes to off.
+  domain: automation
+
+  input:
+    pir_sensor:
+      name: FP300 PIR Detection
+      description: Select the FP300 PIR detection binary sensor.
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+
+    presence_sensor:
+      name: FP300 Presence
+      description: Select the FP300 presence/occupancy binary sensor.
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+
+    target_switch:
+      name: Light Switch
+      description: Select the switch controlling the light.
+      selector:
+        entity:
+          filter:
+            - domain: switch
+
+mode: restart
+
+triggers:
+  - trigger: state
+    entity_id: !input pir_sensor
+    from: "off"
+    to: "on"
+    id: movement
+
+  - trigger: state
+    entity_id: !input presence_sensor
+    from: "on"
+    to: "off"
+    id: absent
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: movement
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: !input target_switch
+
+      - conditions:
+          - condition: trigger
+            id: absent
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: !input target_switch

@@ -1,0 +1,131 @@
+blueprint:
+  name: Aqara Bedroom Curtain Controller
+  description: >
+    Slider Up = Open all curtains.
+    Slider Down = Close all curtains.
+    Double Wireless = Side closed, Night open. toggles between Day closed and Day open.
+  domain: automation
+  input:
+    controller:
+      name: Controller Device
+      selector:
+        device:
+          integration: mqtt
+
+    day_curtain:
+      name: Day Curtain
+      selector:
+        entity:
+          domain: cover
+
+    night_curtain:
+      name: Night Curtain
+      selector:
+        entity:
+          domain: cover
+
+    side_curtain:
+      name: Side Curtain
+      selector:
+        entity:
+          domain: cover
+
+trigger:
+  - platform: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: slider_up
+    id: open_all
+
+  - platform: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: slider_down
+    id: close_all
+
+  - platform: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: double_wireless
+    id: toggle
+
+action:
+  - choose:
+      # 000
+      - conditions:
+          - condition: trigger
+            id: open_all
+        sequence:
+          - service: cover.open_cover
+            target:
+              entity_id:
+                - !input day_curtain
+                - !input night_curtain
+                - !input side_curtain
+
+      # 111
+      - conditions:
+          - condition: trigger
+            id: close_all
+        sequence:
+          - service: cover.close_cover
+            target:
+              entity_id:
+                - !input day_curtain
+                - !input night_curtain
+                - !input side_curtain
+      # day, night, side
+      # 101 <-> 001
+      # Double-click mode:
+      # First press: Day closed, Night open, Side closed
+      # Subsequent presses: Toggle Day only
+      - conditions:
+          - condition: trigger
+            id: toggle
+        sequence:
+          # Decide what to do with Day based on the state
+          # before changing Night and Side.
+          - choose:
+              # Night is not open:
+              # Treat this as the first double-click.
+              - conditions:
+                  - condition: not
+                    conditions:
+                      - condition: state
+                        entity_id: !input night_curtain
+                        state: open
+                sequence:
+                  - service: cover.close_cover
+                    target:
+                      entity_id: !input day_curtain
+
+              # Night is open and Day is closed:
+              # This is the next double-click, so open Day.
+              - conditions:
+                  - condition: state
+                    entity_id: !input day_curtain
+                    state: closed
+                sequence:
+                  - service: cover.open_cover
+                    target:
+                      entity_id: !input day_curtain
+
+            # Night is open and Day is open:
+            # Close Day.
+            default:
+              - service: cover.close_cover
+                target:
+                  entity_id: !input day_curtain
+
+          # Every double-click enforces these two states.
+          - service: cover.open_cover
+            target:
+              entity_id: !input night_curtain
+
+          - service: cover.close_cover
+            target:
+              entity_id: !input side_curtain
+mode: single

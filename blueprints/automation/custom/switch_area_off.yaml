@@ -1,0 +1,33 @@
+blueprint:
+  name: Switch Area Off
+  description: When the selected switch turns on, call the Area Off script
+    for the selected areas, then reset the switch back to off.
+  domain: automation
+
+  input:
+    switch_entity:
+      name: Switch
+      selector:
+        entity:
+          domain: switch
+
+    areas:
+      name: Areas
+      selector:
+        area:
+          multiple: true
+
+mode: restart
+
+trigger:
+  - platform: state
+    entity_id: !input switch_entity
+    to: "on"
+
+action:
+  - action: switch.turn_off
+    target:
+      entity_id: !input switch_entity
+  - action: script.areas_all_off
+    data:
+      areas: !input areas

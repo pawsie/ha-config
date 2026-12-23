@@ -1,0 +1,91 @@
+cycle_non_decoupled_fan_speed:
+  alias: Cycle Non-Decoupled Fan Speed
+  description: >
+    Cycle a non-decoupled smart fan through Low → Medium → High → Low.
+    If the relay is off, turn the fan on first at Low.
+  mode: parallel
+  max: 10
+
+  fields:
+    fan_entity:
+      name: Fan Entity
+      required: true
+      selector:
+        entity:
+          domain: fan
+
+    power_switch:
+      name: Power Switch
+      required: true
+      selector:
+        entity:
+          domain: switch
+
+    speed_helper:
+      name: Speed Helper
+      required: true
+      selector:
+        entity:
+          domain: input_number
+
+    low_percentage:
+      name: Low Percentage
+      default: 40
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+
+    medium_percentage:
+      name: Medium Percentage
+      default: 70
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+
+    high_percentage:
+      name: High Percentage
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+
+  sequence:
+    - variables:
+        relay_on: "{{ is_state(power_switch, 'on') }}"
+        current_speed: "{{ states(speed_helper) | int(0) }}"
+
+        next_speed: >
+          {% if not relay_on %}
+            1
+          {% elif current_speed == 1 %}
+            2
+          {% elif current_speed == 2 %}
+            3
+          {% else %}
+            1
+          {% endif %}
+
+        next_percentage: >
+          {% if not relay_on %}
+            {{ low_percentage | int }}
+          {% elif current_speed == 1 %}
+            {{ medium_percentage | int }}
+          {% elif current_speed == 2 %}
+            {{ high_percentage | int }}
+          {% else %}
+            {{ low_percentage | int }}
+          {% endif %}
+
+    - action: script.set_non_decoupled_fan_speed
+      data:
+        fan_entity: "{{ fan_entity }}"
+        power_switch: "{{ power_switch }}"
+        speed_helper: "{{ speed_helper }}"
+        speed: "{{ next_speed | int }}"
+        percentage: "{{ next_percentage | int }}"

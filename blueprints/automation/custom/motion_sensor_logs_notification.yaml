@@ -1,0 +1,86 @@
+blueprint:
+  name: Debug Sensors and Light Notify
+  description: Send phone notifications when motion sensors or a light/switch change state.
+  domain: automation
+
+  input:
+    motion_sensor_1:
+      name: Motion sensor 1
+      selector:
+        entity:
+          domain: binary_sensor
+
+    motion_sensor_1_name:
+      name: Motion sensor 1 display name
+      default: "Motion sensor 1"
+      selector:
+        text:
+
+    motion_sensor_2:
+      name: Motion sensor 2
+      selector:
+        entity:
+          domain: binary_sensor
+
+    motion_sensor_2_name:
+      name: Motion sensor 2 display name
+      default: "Motion sensor 2"
+      selector:
+        text:
+
+    target_light:
+      name: Light / switch to monitor
+      selector:
+        entity:
+          domain:
+            - switch
+            - light
+
+    target_light_name:
+      name: Light display name
+      default: "Light"
+      selector:
+        text:
+
+    notify_service:
+      name: Phone notify service
+      default: notify.mobile_app_lynns_iphone
+      selector:
+        text:
+
+mode: queued
+
+trigger:
+  - platform: state
+    entity_id: !input motion_sensor_1
+    id: motion_1
+
+  - platform: state
+    entity_id: !input motion_sensor_2
+    id: motion_2
+
+  - platform: state
+    entity_id: !input target_light
+    id: light
+
+condition:
+  - condition: template
+    value_template: "{{ trigger.to_state.state in ['on', 'off'] }}"
+
+variables:
+  motion_sensor_1_name: !input motion_sensor_1_name
+  motion_sensor_2_name: !input motion_sensor_2_name
+  target_light_name: !input target_light_name
+
+action:
+  - service: !input notify_service
+    data:
+      title: "HA Debug"
+      message: >
+        {% if trigger.id == 'motion_1' %}
+          {{ now().strftime('%H:%M:%S') }} - {{ motion_sensor_1_name }} {{ 'DETECTED' if trigger.to_state.state == 'on' else 'STOPPED' }}
+        {% elif trigger.id == 'motion_2' %}
+          {{ now().strftime('%H:%M:%S') }} - {{ motion_sensor_2_name }} {{ 'DETECTED' if trigger.to_state.state == 'on' else 'STOPPED' }}
+        {% elif trigger.id == 'light' %}
+          {{ now().strftime('%H:%M:%S') }} - {{ target_light_name }} {{ 'ON' if trigger.to_state.state == 'on' else 'OFF' }}
+        {% endif %}

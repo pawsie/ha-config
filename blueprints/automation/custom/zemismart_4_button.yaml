@@ -1,0 +1,165 @@
+blueprint:
+  name: PAW - Zemismart 4 Button
+  description: >
+    Generic Zemismart 4-button Zigbee controller.
+    Provides separate actions for single and double press
+    on buttons 1 to 4.
+
+  domain: automation
+
+  input:
+    controller:
+      name: Zemismart Controller
+      selector:
+        device:
+          integration: mqtt
+
+    button_1_single:
+      name: Button 1 - Single
+      default: []
+      selector:
+        action:
+
+    button_1_double:
+      name: Button 1 - Double
+      default: []
+      selector:
+        action:
+
+    button_2_single:
+      name: Button 2 - Single
+      default: []
+      selector:
+        action:
+
+    button_2_double:
+      name: Button 2 - Double
+      default: []
+      selector:
+        action:
+
+    button_3_single:
+      name: Button 3 - Single
+      default: []
+      selector:
+        action:
+
+    button_3_double:
+      name: Button 3 - Double
+      default: []
+      selector:
+        action:
+
+    button_4_single:
+      name: Button 4 - Single
+      default: []
+      selector:
+        action:
+
+    button_4_double:
+      name: Button 4 - Double
+      default: []
+      selector:
+        action:
+
+triggers:
+  - trigger: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: 1_single
+    id: "1_single"
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: 1_double
+    id: "1_double"
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: 2_single
+    id: "2_single"
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: 2_double
+    id: "2_double"
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: 3_single
+    id: "3_single"
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: 3_double
+    id: "3_double"
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: 4_single
+    id: "4_single"
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input controller
+    type: action
+    subtype: 4_double
+    id: "4_double"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: "1_single"
+        sequence: !input button_1_single
+
+      - conditions:
+          - condition: trigger
+            id: "1_double"
+        sequence: !input button_1_double
+
+      - conditions:
+          - condition: trigger
+            id: "2_single"
+        sequence: !input button_2_single
+
+      - conditions:
+          - condition: trigger
+            id: "2_double"
+        sequence: !input button_2_double
+
+      - conditions:
+          - condition: trigger
+            id: "3_single"
+        sequence: !input button_3_single
+
+      - conditions:
+          - condition: trigger
+            id: "3_double"
+        sequence: !input button_3_double
+
+      - conditions:
+          - condition: trigger
+            id: "4_single"
+        sequence: !input button_4_single
+
+      - conditions:
+          - condition: trigger
+            id: "4_double"
+        sequence: !input button_4_double
+
+mode: restart
+max_exceeded: silent

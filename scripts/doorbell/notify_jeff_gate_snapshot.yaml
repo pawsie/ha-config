@@ -1,0 +1,11 @@
+notify_jeff_phone_with_doorbell_snapshot:
+  sequence:
+  - action: notify.mobile_app_iphone_13_pro_max_2
+    metadata: {}
+    data:
+      message: Someone pressed the gate doorbell
+      title: Gate doorbell
+      data:
+        image: /media/local/gate_outdoor_station/snapshot.jpg
+  alias: Notify jeff phone with doorbell snapshot
+  description: ''

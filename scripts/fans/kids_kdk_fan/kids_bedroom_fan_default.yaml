@@ -1,0 +1,23 @@
+kids_bedroom_fan_default:
+  alias: Kids Bedroom Fan Default
+  description: Start fan at Speed 1, oscillating, timer 3h
+  icon: mdi:fan
+  mode: single
+
+  sequence:
+    - service: script.kids_bedroom_fan_ir_power
+
+    - delay:
+        milliseconds: 1500
+
+    - service: script.kids_bedroom_fan_ir_oscillate
+
+    - delay:
+        milliseconds: 1500
+
+    - service: script.kids_bedroom_fan_ir_timer
+
+    - delay:
+        milliseconds: 1500
+
+    - service: script.kids_bedroom_fan_ir_timer

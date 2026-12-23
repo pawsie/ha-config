@@ -1,0 +1,2426 @@
+- id: '1783518007674'
+  name: En office night mood
+  entities:
+    climate.aircon_en_office:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 23
+      temperature: 21
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon En Office
+      supported_features: 441
+      state: cool
+    switch.aircon_en_office_streamer:
+      friendly_name: Aircon En Office Streamer
+      state: 'off'
+    switch.aircon_en_office_power:
+      friendly_name: Aircon En Office Power
+      state: 'on'
+    switch.en_office_right_switch_right:
+      friendly_name: En office | Right switch Right
+      state: 'off'
+    switch.en_office_en_office_right_switch_painting_light:
+      friendly_name: En office | Right switch painting light
+      state: 'on'
+    switch.en_office_en_office_right_switch_pelmet_pendant_lights:
+      friendly_name: En office | Right switch pelmet pendant lights
+      state: 'on'
+    switch.en_office_en_office_left_switch_fan:
+      friendly_name: En office | Left switch fan
+      state: 'off'
+    switch.en_office_en_office_left_switch_fan_light:
+      friendly_name: En office | Left switch fan light
+      state: 'off'
+    switch.en_office_en_office_left_switch_main_lights:
+      friendly_name: En office | Left switch main lights
+      state: 'off'
+    media_player.en_office:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.en_office
+      volume_level: 0.09
+      is_volume_muted: false
+      media_content_type: music
+      shuffle: false
+      repeat: 'off'
+      device_class: speaker
+      friendly_name: Sonos Era 100 En Office
+      supported_features: 8321599
+      media_content_id: x-sonosapi-hls-static:ALkSOiH67L39VCsUOqi0FtmTKkURFfFNnf6Gw_GB7NdXiNNo?sid=284&flags=8&sn=8
+      queue_position: 1
+      queue_size: 1
+      state: playing
+    switch.en_office_en_office_fragrance_plug:
+      device_class: outlet
+      friendly_name: En office fragrance plug
+      state: 'on'
+  metadata: {}
+- id: '1783518036359'
+  name: En office bright
+  entities:
+    climate.aircon_en_office:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 23
+      temperature: 21
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon En Office
+      supported_features: 441
+      state: cool
+    switch.aircon_en_office_streamer:
+      friendly_name: Aircon En Office Streamer
+      state: 'off'
+    switch.aircon_en_office_power:
+      friendly_name: Aircon En Office Power
+      state: 'on'
+    switch.en_office_right_switch_right:
+      friendly_name: En office | Right switch Right
+      state: 'off'
+    switch.en_office_en_office_right_switch_painting_light:
+      friendly_name: En office | Right switch painting light
+      state: 'on'
+    switch.en_office_en_office_right_switch_pelmet_pendant_lights:
+      friendly_name: En office | Right switch pelmet pendant lights
+      state: 'off'
+    switch.en_office_en_office_left_switch_fan:
+      friendly_name: En office | Left switch fan
+      state: 'off'
+    switch.en_office_en_office_left_switch_fan_light:
+      friendly_name: En office | Left switch fan light
+      state: 'off'
+    switch.en_office_en_office_left_switch_main_lights:
+      friendly_name: En office | Left switch main lights
+      state: 'on'
+    media_player.en_office:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.en_office
+      volume_level: 0.12
+      is_volume_muted: false
+      media_content_type: music
+      shuffle: false
+      repeat: 'off'
+      device_class: speaker
+      friendly_name: Sonos Era 100 En Office
+      supported_features: 8321599
+      media_content_id: x-sonosapi-hls-static:ALkSOiH67L39VCsUOqi0FtmTKkURFfFNnf6Gw_GB7NdXiNNo?sid=284&flags=8&sn=8
+      queue_position: 1
+      queue_size: 1
+      media_position: 2
+      media_position_updated_at: '2026-10-01T07:41:32.414095+00:00'
+      state: playing
+    switch.en_office_en_office_fragrance_plug:
+      device_class: outlet
+      friendly_name: En office fragrance plug
+      state: 'on'
+  metadata: {}
+- id: '1783518175058'
+  name: En office day
+  entities:
+    climate.aircon_en_office:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 23
+      temperature: 21
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon En Office
+      supported_features: 441
+      state: cool
+    switch.aircon_en_office_streamer:
+      friendly_name: Aircon En Office Streamer
+      state: 'off'
+    switch.aircon_en_office_power:
+      friendly_name: Aircon En Office Power
+      state: 'on'
+    switch.en_office_right_switch_right:
+      friendly_name: En office | Right switch Right
+      state: 'off'
+    switch.en_office_en_office_right_switch_painting_light:
+      friendly_name: En office | Right switch painting light
+      state: 'off'
+    switch.en_office_en_office_right_switch_pelmet_pendant_lights:
+      friendly_name: En office | Right switch pelmet pendant lights
+      state: 'off'
+    switch.en_office_en_office_left_switch_fan:
+      friendly_name: En office | Left switch fan
+      state: 'off'
+    switch.en_office_en_office_left_switch_fan_light:
+      friendly_name: En office | Left switch fan light
+      state: 'off'
+    switch.en_office_en_office_left_switch_main_lights:
+      friendly_name: En office | Left switch main lights
+      state: 'off'
+    media_player.en_office:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.en_office
+      volume_level: 0.12
+      is_volume_muted: false
+      media_content_type: music
+      shuffle: false
+      repeat: 'off'
+      device_class: speaker
+      friendly_name: Sonos Era 100 En Office
+      supported_features: 8321599
+      media_content_id: x-sonosapi-hls-static:ALkSOiH67L39VCsUOqi0FtmTKkURFfFNnf6Gw_GB7NdXiNNo?sid=284&flags=8&sn=8
+      queue_position: 1
+      queue_size: 1
+      state: playing
+    switch.en_office_en_office_fragrance_plug:
+      device_class: outlet
+      friendly_name: En office fragrance plug
+      state: 'on'
+  metadata: {}
+- id: '1783670359686'
+  name: Jeff office chill
+  entities:
+    switch.jeff_office_left_switch_jeff_office_main_lights:
+      friendly_name: Jeff office | Main lights
+      state: 'on'
+    switch.jeff_office_left_switch_jeff_office_shelf_and_pendant:
+      friendly_name: Jeff office | Shelf and pendant
+      state: 'on'
+    switch.jeff_office_left_switch_jeff_office_slope_lights:
+      friendly_name: Jeff office | Slope lights
+      state: 'off'
+    climate.jeff_office:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 31
+      temperature: 21
+      fan_mode: '1'
+      hvac_action: idle
+      preset_mode: none
+      swing_mode: Vertical
+      friendly_name: Aircon Jeff Office
+      supported_features: 441
+      state: cool
+    switch.jeff_office_streamer:
+      friendly_name: Aircon Jeff Office Streamer
+      state: 'off'
+    switch.aircon_jeff_office_power:
+      friendly_name: Aircon Jeff Office Power
+      state: 'on'
+    fan.jeff_office_jeff_office_fan:
+      preset_modes:
+      icon: mdi:ceiling-fan
+      friendly_name: Jeff office fan
+      supported_features: 53
+      direction: forward
+      percentage: 41
+      percentage_step: 1
+      preset_mode:
+      state: 'on'
+    light.jeff_office_jeff_office_fan_light:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6500
+      supported_color_modes:
+      - color_temp
+      icon: mdi:ceiling-fan-light
+      friendly_name: Jeff office | Fan light
+      supported_features: 0
+      color_mode:
+      brightness:
+      color_temp_kelvin:
+      hs_color:
+      rgb_color:
+      xy_color:
+      state: 'off'
+    switch.jeff_office_right_switch_jeff_office_fan:
+      friendly_name: Jeff office | Fan
+      state: 'on'
+    switch.jeff_office_right_switch_jeff_office_fan_light:
+      friendly_name: Jeff office | Fan light
+      state: 'off'
+    switch.jeff_office_right_switch_jeff_office_turn_off_all:
+      friendly_name: Jeff office | Turn off all
+      state: 'off'
+    switch.jeff_office_fragrance:
+      friendly_name: 'Jeff office fragrance '
+      state: 'on'
+  metadata: {}
+- id: '1783935314313'
+  name: Studying scene
+  entities:
+    climate.kids_study:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 30
+      temperature: 21
+      fan_mode: '1'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon Kids Study
+      supported_features: 441
+      state: cool
+    switch.kids_study_streamer:
+      friendly_name: Aircon Kids Study Streamer
+      state: 'off'
+    switch.aircon_kids_study_power:
+      friendly_name: Aircon Kids Study Power
+      state: 'on'
+    fan.kids_study_kids_study_fan_kids_study_ceiling_fan:
+      preset_modes:
+      direction: forward
+      percentage: 41
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: Kids study ceiling fan
+      supported_features: 53
+      state: 'on'
+    light.kids_study_kids_study_fan_kids_study_fan_light:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6500
+      supported_color_modes:
+      - color_temp
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 6500
+      hs_color:
+      - 49.231
+      - 1.944
+      rgb_color:
+      - 255
+      - 254
+      - 250
+      xy_color:
+      - 0.326
+      - 0.333
+      icon: mdi:ceiling-fan-light
+      friendly_name: Kids study | Fan light
+      supported_features: 0
+      state: 'on'
+    switch.kids_study_switch_fan:
+      friendly_name: Kids study | Fan
+      state: 'on'
+    switch.kids_study_switch_main_lights:
+      friendly_name: Kids study | Main lights
+      state: 'on'
+    switch.kids_study_switch_pelmet_light:
+      friendly_name: Kids study | Pelmet light
+      state: 'off'
+  metadata: {}
+- id: '1784215247188'
+  name: Guests
+  entities:
+    switch.3rd_floor_balcony_switch_left:
+      friendly_name: 3rd floor balcony | Light
+      state: 'on'
+    switch.3rd_floor_balcony_switch_right:
+      friendly_name: Right x
+      state: 'off'
+    select.3rd_floor_balcony_switch_mode_switch:
+      options:
+      - anti_flicker_mode
+      - quick_mode
+      icon: mdi:tune
+      friendly_name: 3rd floor balcony | Switch Mode switch
+      state: unknown
+    switch.3rd_floor_balcony_switch_3rd_floor_balcony_fan:
+      friendly_name: 3rd floor balcony | Fan
+      state: 'on'
+    switch.mbr_mbr_balcony_light_switch_canopy_lights:
+      friendly_name: MBR balcony | Canopy lights
+      state: 'on'
+    switch.mbr_mbr_balcony_light_switch_left_x:
+      friendly_name: Left x
+      state: 'off'
+    switch.mbr_mbr_balcony_light_switch_plant_lights:
+      friendly_name: MBR balcony | Plant lights
+      state: 'on'
+    switch.living_room_living_room_accent_lights_switch_accent_light_couch:
+      friendly_name: Living room | Accent light couch
+      state: 'off'
+    switch.living_room_living_room_accent_lights_switch_accent_light_dining:
+      friendly_name: Living room | Accent light dining
+      state: 'off'
+    switch.living_room_living_room_accent_lights_switch_tv_light:
+      friendly_name: Living room | Tv light
+      state: 'on'
+    switch.living_room_living_room_fans_switch_20_sign:
+      icon: mdi:dice-d20
+      friendly_name: 20 Sign
+      state: 'on'
+    switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan:
+      friendly_name: Living room | Fans switch inner fan
+      state: 'on'
+    switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan:
+      friendly_name: Living room | Fans switch outer fan
+      state: 'on'
+    switch.car_porch_living_room_car_porch_switch_car_porch_light:
+      friendly_name: Car porch light
+      state: 'on'
+    switch.car_porch_living_room_car_porch_switch_left_fan:
+      friendly_name: Living room | Car porch switch left fan
+      state: 'on'
+    switch.car_porch_living_room_car_porch_switch_right_fan:
+      friendly_name: Living room | Car porch switch right fan
+      state: 'on'
+  metadata: {}
+- id: '1784438140205'
+  name: MBR Chill Night
+  entities:
+    climate.mbr:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      temperature_unit: °C
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 30
+      temperature: 23
+      fan_mode: '1'
+      hvac_action: idle
+      preset_mode: none
+      swing_mode: Horizontal
+      friendly_name: Aircon MBR
+      supported_features: 441
+      state: cool
+    switch.mbr_streamer:
+      friendly_name: Aircon MBR Streamer
+      state: 'off'
+    switch.aircon_mbr_power:
+      friendly_name: Aircon MBR Power
+      state: 'on'
+    media_player.mbr_sound_bar:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Roblox Rivals summer day emote music
+      - Slash Inferno
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      device_class: speaker
+      friendly_name: Sonos Ray MBR
+      supported_features: 8321599
+      state: unavailable
+    select.mbr_left_switch_mode_switch:
+      options:
+      - anti_flicker_mode
+      - quick_mode
+      icon: mdi:tune
+      friendly_name: MBR | Left switch Mode switch
+      state: unknown
+    switch.mbr_mbr_left_switch_fan:
+      friendly_name: MBR | Left switch Fan
+      state: 'on'
+    switch.mbr_mbr_left_switch_mbr_pelmet:
+      friendly_name: MBR | Pelmet
+      state: 'on'
+    switch.mbr_mbr_left_switch_mbr_pendant:
+      friendly_name: MBR | Pendant
+      state: 'on'
+    switch.mbr_mbr_bed_frame_right_switch_bed_frame_led_2_way:
+      friendly_name: MBR | Bed frame LED 2-way
+      state: 'on'
+    switch.mbr_mbr_bed_frame_right_switch_bed_frame_wall_light:
+      friendly_name: MBR | Bed frame right wall light
+      state: 'on'
+    switch.mbr_mbr_bed_frame_right_switch_ceiling_light:
+      friendly_name: MBR | Bed frame right ceiling light
+      state: 'off'
+    switch.mbr_mbr_bed_frame_left_switch_bed_frame_wall_light:
+      friendly_name: MBR | Bed frame left wall light
+      state: 'on'
+    switch.mbr_mbr_bed_frame_left_switch_ceiling_light:
+      friendly_name: MBR | Bed frame left ceiling light
+      state: 'off'
+    switch.mbr_mbr_bed_frame_left_switch_mbr_bed_frame_led:
+      friendly_name: MBR | Bed frame left LED
+      state: 'on'
+    switch.mbr_mbr_right_switch_left_x:
+      friendly_name: Left X
+      state: 'off'
+    switch.mbr_mbr_right_switch_mbr_passageway_light:
+      friendly_name: MBR | Passageway light
+      state: 'off'
+    switch.mbr_mbr_right_switch_mbr_main_lights:
+      friendly_name: MBR | Main lights
+      state: 'off'
+    cover.mbr_mbr_day_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Day Curtain
+      supported_features: 15
+      state: closed
+    cover.mbr_mbr_night_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Night Curtain
+      supported_features: 15
+      state: closed
+    cover.mbr_mbr_side_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Side Curtain
+      supported_features: 15
+      state: closed
+    switch.mbr_mbr_fragrance_plug:
+      friendly_name: MBR fragrance plug
+      state: 'on'
+  metadata: {}
+- id: '1784438557784'
+  name: MBR Chill Day
+  entities:
+    climate.mbr:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 31
+      temperature: 23
+      fan_mode: '1'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: Horizontal
+      friendly_name: Aircon MBR
+      supported_features: 441
+      state: cool
+    switch.mbr_streamer:
+      friendly_name: Aircon MBR Streamer
+      state: 'off'
+    switch.aircon_mbr_power:
+      friendly_name: Aircon MBR Power
+      state: 'on'
+    fan.mbr_ceiling_fan:
+      preset_modes:
+      direction: forward
+      percentage: 1
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: MBR ceiling fan
+      supported_features: 53
+      state: 'on'
+    light.mbr_mbr_ceiling_fan_light:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6500
+      supported_color_modes:
+      - color_temp
+      color_mode:
+      brightness:
+      color_temp_kelvin:
+      hs_color:
+      rgb_color:
+      xy_color:
+      icon: mdi:ceiling-fan-light
+      friendly_name: MBR | Ceiling fan light
+      supported_features: 0
+      state: 'off'
+    media_player.mbr_sound_bar:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.mbr_sound_bar
+      volume_level: 0.24
+      is_volume_muted: false
+      media_content_id: x-sonosapi-hls-static:ALkSOiH67L39VCsUOqi0FtmTKkURFfFNnf6Gw_GB7NdXiNNo?sid=284&flags=8&sn=8
+      media_content_type: music
+      shuffle: false
+      repeat: all
+      queue_position: 1
+      queue_size: 15
+      device_class: speaker
+      friendly_name: Sonos Ray MBR
+      supported_features: 8321599
+      media_duration: 152
+      media_position: 0
+      media_position_updated_at: '2026-09-16T06:37:20.962368+00:00'
+      media_title: Espresso Chill Jazz
+      media_artist: Coffee Shop Music
+      media_album_name: Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      entity_picture: /api/media_player_proxy/media_player.mbr_sound_bar?token=9f7eb8b67f8ad0f76bccc23a2b2a58c6a7a6e6443197c3341b512c7d8c6798f2&cache=b0edb8dd500a73d0
+      state: playing
+    select.mbr_left_switch_mode_switch:
+      options:
+      - anti_flicker_mode
+      - quick_mode
+      icon: mdi:tune
+      friendly_name: MBR | Left switch Mode switch
+      state: unknown
+    switch.mbr_mbr_left_switch_fan:
+      friendly_name: MBR | Left switch fan
+      state: 'on'
+    switch.mbr_mbr_left_switch_mbr_pelmet:
+      friendly_name: MBR | Pelmet
+      state: 'off'
+    switch.mbr_mbr_left_switch_mbr_pendant:
+      friendly_name: MBR | Pendant
+      state: 'off'
+    switch.mbr_mbr_bed_frame_right_switch_bed_frame_led_2_way:
+      friendly_name: MBR | Bed frame LED 2-way
+      state: 'off'
+    switch.mbr_mbr_bed_frame_right_switch_bed_frame_wall_light:
+      friendly_name: MBR | Bed frame right wall light
+      state: 'off'
+    switch.mbr_mbr_bed_frame_right_switch_ceiling_light:
+      friendly_name: MBR | Bed frame right ceiling light
+      state: 'off'
+    switch.mbr_mbr_bed_frame_left_switch_bed_frame_wall_light:
+      friendly_name: MBR | Bed frame left wall light
+      state: 'off'
+    switch.mbr_mbr_bed_frame_left_switch_ceiling_light:
+      friendly_name: MBR | Bed frame left ceiling light
+      state: 'off'
+    switch.mbr_mbr_bed_frame_left_switch_mbr_bed_frame_led:
+      friendly_name: MBR | Bed frame left LED
+      state: 'off'
+    switch.mbr_mbr_right_switch_left_x:
+      friendly_name: Left X
+      state: 'off'
+    switch.mbr_mbr_right_switch_mbr_passageway_light:
+      friendly_name: MBR | Passageway light
+      state: 'off'
+    switch.mbr_mbr_right_switch_mbr_main_lights:
+      friendly_name: MBR | Main lights
+      state: 'off'
+    cover.mbr_mbr_day_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Day Curtain
+      supported_features: 15
+      state: closed
+    cover.mbr_mbr_night_curtain:
+      is_closed: false
+      current_position: 100
+      device_class: curtain
+      friendly_name: MBR Night Curtain
+      supported_features: 15
+      state: open
+    cover.mbr_mbr_side_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Side Curtain
+      supported_features: 15
+      state: closed
+    switch.mbr_mbr_fragrance_plug:
+      friendly_name: MBR fragrance plug
+      state: 'on'
+  metadata: {}
+- id: '1784444483689'
+  name: MBR Bathing Early Morning
+  entities:
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_main_lights:
+      friendly_name: MBR toilet | Main lights
+      state: 'off'
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_mirror_and_wall_lights:
+      friendly_name: MBR toilet | Mirror and wall lights
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_wc_and_shower_lights:
+      friendly_name: MBR toilet | WC and shower lights
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_left_switch_mbr_walk_in_wardrobe_main_light:
+      friendly_name: MBR | Walk in wardrobe main light
+      state: 'off'
+    switch.mbr_toilet_mbr_toilet_left_switch_turn_all_off:
+      friendly_name: Turn all off
+      state: 'off'
+    switch.mbr_toilet_mbr_toilet_left_switch_mbr_walk_in_wardrobe_accent_light:
+      friendly_name: MBR | Walk in wardrobe accent light
+      state: 'on'
+    media_player.toilet_mbr:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.toilet_mbr
+      volume_level: 0.15
+      is_volume_muted: false
+      media_content_id: aac://http://28443.live.streamtheworld.com:80/CLASS95_PREM.aac?tdtok=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImZTeXA4In0.eyJpc3MiOiJ0aXNydiIsInN1YiI6IjIxMDY0IiwiaWF0IjoxNzg5MDk3Mjk3LCJ0ZC1yZWciOmZhbHNlfQ.IFzmtleAIRYDdETDsVP1mjfxTxuMp17vqeCoJ_W6l-U&DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc4OTA5NzI5NywiaXNzIjoidGlzcnYifQ.LkQX-eWMxKiHmslPUU1jtWTu77WbBD2wLcVHsbO7PcY
+      media_content_type: music
+      shuffle: false
+      repeat: 'off'
+      queue_position: 1
+      queue_size: 1
+      device_class: speaker
+      friendly_name: Sonos MBR Toilet
+      supported_features: 8321599
+      state: playing
+    cover.mbr_mbr_day_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Day Curtain
+      supported_features: 15
+      state: closed
+    cover.mbr_mbr_side_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Side Curtain
+      supported_features: 15
+      state: closed
+  metadata: {}
+- id: '1787022509778'
+  name: Living room Breakfast
+  entities:
+    climate.living_left:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 28
+      temperature: 18
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon Living Room Left
+      supported_features: 441
+      state: cool
+    switch.living_left_streamer:
+      friendly_name: Aircon Living Room Left Streamer
+      state: 'off'
+    switch.aircon_living_left_power:
+      friendly_name: Aircon Living Room Left Power
+      state: 'on'
+    climate.living_right:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 27
+      temperature: 18
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon Living Room Right
+      supported_features: 441
+      state: cool
+    switch.living_right_streamer:
+      friendly_name: Aircon Living Room Right Streamer
+      state: 'off'
+    switch.aircon_living_right_power:
+      friendly_name: Aircon Living Room Right Power
+      state: 'on'
+    fan.living_room_inner_fan:
+      preset_modes:
+      direction: forward
+      percentage: 83
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: Living room inner fan
+      supported_features: 53
+      state: 'on'
+    fan.living_room_outer_fan:
+      preset_modes:
+      direction: forward
+      percentage: 83
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: Living room outer fan
+      supported_features: 53
+      state: 'on'
+    input_number.inner_fan_speed:
+      min: 0
+      max: 6
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      friendly_name: Inner Fan Speed
+      state: '5.0'
+    input_number.outer_fan_speed:
+      min: 0
+      max: 6
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      friendly_name: Outer Fan Speed
+      state: '5.0'
+    media_player.living_room_ceiling_speaker:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Roblox Rivals summer day emote music
+      - Slash Inferno
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.kitchen
+      - media_player.living_room_ceiling_speaker
+      volume_level: 0.18
+      is_volume_muted: false
+      media_content_type: music
+      shuffle: false
+      repeat: 'off'
+      device_class: speaker
+      friendly_name: Sonos Sonos Amp Living Room Ceiling Speakerss
+      supported_features: 8321599
+      media_content_id: x-sonosapi-hls-static:ALkSOiG2qXmyJ-1hbv1HQDKlT_AMT0TOGIV4KrhqBqDXpGso?sid=284&flags=8&sn=8
+      queue_position: 1
+      queue_size: 1
+      state: playing
+    media_player.kitchen:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Roblox Rivals summer day emote music
+      - Slash Inferno
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.kitchen
+      - media_player.living_room_ceiling_speaker
+      volume_level: 0.16
+      is_volume_muted: false
+      media_content_id: x-sonosapi-hls-static:ALkSOiG2qXmyJ-1hbv1HQDKlT_AMT0TOGIV4KrhqBqDXpGso?sid=284&flags=8&sn=8
+      media_content_type: music
+      shuffle: false
+      repeat: 'off'
+      queue_position: 1
+      queue_size: 1
+      device_class: speaker
+      friendly_name: Sonos Play:1 Dry Kitchen
+      supported_features: 8321599
+      state: playing
+    switch.living_room_living_room_accent_lights_switch_accent_light_couch:
+      friendly_name: Living room | Accent light couch
+      state: 'on'
+    switch.living_room_living_room_accent_lights_switch_accent_light_dining:
+      friendly_name: Living room | Accent light dining
+      state: 'on'
+    switch.living_room_living_room_accent_lights_switch_tv_light:
+      friendly_name: Living room | Tv light
+      state: 'on'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_couch:
+      friendly_name: Living room | Main light couch
+      state: 'off'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_dining:
+      friendly_name: Living room | Main light dining
+      state: 'off'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_piano:
+      friendly_name: Living room | Main light piano
+      state: 'off'
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_main_lights:
+      friendly_name: Dry kitchen | Main lights
+      state: 'off'
+    switch.wet_kitchen_wet_kitchen_left_switch_dry_kitchen_coffee_bar:
+      friendly_name: Dry Kitchen | Coffee Bar
+      state: 'off'
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_pendant_and_pelmet_lights:
+      friendly_name: Dry kitchen | Pendant and pelmet lights
+      state: 'off'
+    input_boolean.living_aircon_left_power:
+      editable: true
+      friendly_name: Living aircon left power
+      state: 'on'
+    input_boolean.living_aircon_right_power:
+      editable: true
+      friendly_name: Living aircon right power
+      state: 'on'
+    input_number.living_aircon_right_target_temp:
+      min: 18
+      max: 27
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      unit_of_measurement: °C
+      friendly_name: Living aircon right target temp
+      state: '18.0'
+    input_number.living_aircon_left_target_temp:
+      min: 18
+      max: 27
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      unit_of_measurement: °C
+      friendly_name: Living aircon left target temp
+      state: '18.0'
+  metadata:
+    fan.living_room_inner_fan:
+      entity_only: true
+    fan.living_room_outer_fan:
+      entity_only: true
+    input_number.inner_fan_speed:
+      entity_only: true
+    input_number.outer_fan_speed:
+      entity_only: true
+    media_player.living_room_ceiling_speaker:
+      entity_only: true
+    media_player.kitchen:
+      entity_only: true
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_main_lights:
+      entity_only: true
+    switch.wet_kitchen_wet_kitchen_left_switch_dry_kitchen_coffee_bar:
+      entity_only: true
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_pendant_and_pelmet_lights:
+      entity_only: true
+    input_boolean.living_aircon_left_power:
+      entity_only: true
+    input_boolean.living_aircon_right_power:
+      entity_only: true
+    input_number.living_aircon_right_target_temp:
+      entity_only: true
+    input_number.living_aircon_left_target_temp:
+      entity_only: true
+- id: '1787024703397'
+  name: Living room Chill
+  entities:
+    climate.living_left:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 28
+      temperature: 18
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon Living Room Left
+      supported_features: 441
+      state: cool
+    switch.living_left_streamer:
+      friendly_name: Aircon Living Room Left Streamer
+      state: 'off'
+    switch.aircon_living_left_power:
+      friendly_name: Aircon Living Room Left Power
+      state: 'on'
+    climate.living_right:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 25
+      temperature: 18
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon Living Room Right
+      supported_features: 441
+      state: cool
+    switch.living_right_streamer:
+      friendly_name: Aircon Living Room Right Streamer
+      state: 'off'
+    switch.aircon_living_right_power:
+      friendly_name: Aircon Living Room Right Power
+      state: 'on'
+    fan.living_room_inner_fan:
+      preset_modes:
+      direction: forward
+      percentage: 70
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: Living room inner fan
+      supported_features: 53
+      state: 'on'
+    fan.living_room_outer_fan:
+      preset_modes:
+      direction: forward
+      percentage: 70
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: Living room outer fan
+      supported_features: 53
+      state: 'on'
+    input_number.inner_fan_speed:
+      min: 0
+      max: 6
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      friendly_name: Inner Fan Speed
+      state: '5.0'
+    input_number.outer_fan_speed:
+      min: 0
+      max: 6
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      friendly_name: Outer Fan Speed
+      state: '5.0'
+    media_player.living_room_ceiling_speaker:
+      source_list:
+      - Line-in
+      - TV
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.living_room_ceiling_speaker
+      - media_player.kitchen
+      volume_level: 0.18
+      is_volume_muted: false
+      media_content_id: x-sonosapi-hls-static:ALkSOiG2qXmyJ-1hbv1HQDKlT_AMT0TOGIV4KrhqBqDXpGso?sid=284&flags=8&sn=8
+      media_content_type: music
+      shuffle: false
+      repeat: all
+      queue_position: 1
+      queue_size: 1
+      device_class: speaker
+      friendly_name: Sonos Sonos Amp Living Room Ceiling Speakerss
+      supported_features: 8321599
+      state: playing
+    media_player.kitchen:
+      source_list:
+      - Line-in
+      - TV
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.living_room_ceiling_speaker
+      - media_player.kitchen
+      volume_level: 0.16
+      is_volume_muted: false
+      media_content_id: x-sonosapi-hls-static:ALkSOiG2qXmyJ-1hbv1HQDKlT_AMT0TOGIV4KrhqBqDXpGso?sid=284&flags=8&sn=8
+      media_content_type: music
+      shuffle: false
+      repeat: all
+      queue_position: 1
+      queue_size: 1
+      device_class: speaker
+      friendly_name: Sonos Play:1 Dry Kitchen
+      supported_features: 8321599
+      state: playing
+    switch.living_room_living_room_accent_lights_switch_accent_light_couch:
+      friendly_name: Living room | Accent light couch
+      state: 'on'
+    switch.living_room_living_room_accent_lights_switch_accent_light_dining:
+      friendly_name: Living room | Accent light dining
+      state: 'on'
+    switch.living_room_living_room_accent_lights_switch_tv_light:
+      friendly_name: Living room | Tv light
+      state: 'on'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_couch:
+      friendly_name: Living room | Main light couch
+      state: 'off'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_dining:
+      friendly_name: Living room | Main light dining
+      state: 'off'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_piano:
+      friendly_name: Living room | Main light piano
+      state: 'off'
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_pendant_and_pelmet_lights:
+      friendly_name: Dry kitchen | Pendant and pelmet lights
+      state: 'on'
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_main_lights:
+      friendly_name: Dry kitchen | Main lights
+      state: 'off'
+    switch.wet_kitchen_wet_kitchen_left_switch_dry_kitchen_coffee_bar:
+      friendly_name: Dry Kitchen | Coffee Bar
+      state: 'on'
+    input_boolean.living_aircon_left_power:
+      editable: true
+      friendly_name: Living aircon left power
+      state: 'on'
+    input_boolean.living_aircon_right_power:
+      editable: true
+      friendly_name: Living aircon right power
+      state: 'on'
+    input_number.living_aircon_right_target_temp:
+      min: 18
+      max: 27
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      unit_of_measurement: °C
+      friendly_name: Living aircon right target temp
+      state: '18.0'
+    input_number.living_aircon_left_target_temp:
+      min: 18
+      max: 27
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      unit_of_measurement: °C
+      friendly_name: Living aircon left target temp
+      state: '18.0'
+  metadata:
+    fan.living_room_inner_fan:
+      entity_only: true
+    fan.living_room_outer_fan:
+      entity_only: true
+    input_number.inner_fan_speed:
+      entity_only: true
+    input_number.outer_fan_speed:
+      entity_only: true
+    media_player.living_room_ceiling_speaker:
+      entity_only: true
+    media_player.kitchen:
+      entity_only: true
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_pendant_and_pelmet_lights:
+      entity_only: true
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_main_lights:
+      entity_only: true
+    switch.wet_kitchen_wet_kitchen_left_switch_dry_kitchen_coffee_bar:
+      entity_only: true
+- id: '1787025479406'
+  name: Living room Bright
+  entities:
+    climate.living_left:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 28
+      temperature: 18
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon Living Room Left
+      supported_features: 441
+      state: cool
+    switch.living_left_streamer:
+      friendly_name: Aircon Living Room Left Streamer
+      state: 'off'
+    switch.aircon_living_left_power:
+      friendly_name: Aircon Living Room Left Power
+      state: 'on'
+    climate.living_right:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 25
+      temperature: 18
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon Living Room Right
+      supported_features: 441
+      state: cool
+    switch.living_right_streamer:
+      friendly_name: Aircon Living Room Right Streamer
+      state: 'off'
+    switch.aircon_living_right_power:
+      friendly_name: Aircon Living Room Right Power
+      state: 'on'
+    fan.living_room_inner_fan:
+      preset_modes:
+      direction: forward
+      percentage: 70
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: Living room inner fan
+      supported_features: 53
+      state: 'on'
+    fan.living_room_outer_fan:
+      preset_modes:
+      direction: forward
+      percentage: 70
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: Living room outer fan
+      supported_features: 53
+      state: 'on'
+    input_number.inner_fan_speed:
+      min: 0
+      max: 6
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      friendly_name: Inner Fan Speed
+      state: '5.0'
+    input_number.outer_fan_speed:
+      min: 0
+      max: 6
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      friendly_name: Outer Fan Speed
+      state: '5.0'
+    media_player.living_room_ceiling_speaker:
+      source_list:
+      - Line-in
+      - TV
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.living_room_ceiling_speaker
+      - media_player.kitchen
+      volume_level: 0.18
+      is_volume_muted: false
+      media_content_id: x-sonosapi-hls-static:ALkSOiG2qXmyJ-1hbv1HQDKlT_AMT0TOGIV4KrhqBqDXpGso?sid=284&flags=8&sn=8
+      media_content_type: music
+      shuffle: false
+      repeat: all
+      queue_position: 1
+      queue_size: 1
+      device_class: speaker
+      friendly_name: Sonos Sonos Amp Living Room Ceiling Speakerss
+      supported_features: 8321599
+      state: playing
+    media_player.kitchen:
+      source_list:
+      - Line-in
+      - TV
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.living_room_ceiling_speaker
+      - media_player.kitchen
+      volume_level: 0.16
+      is_volume_muted: false
+      media_content_id: x-sonosapi-hls-static:ALkSOiG2qXmyJ-1hbv1HQDKlT_AMT0TOGIV4KrhqBqDXpGso?sid=284&flags=8&sn=8
+      media_content_type: music
+      shuffle: false
+      repeat: all
+      queue_position: 1
+      queue_size: 1
+      device_class: speaker
+      friendly_name: Sonos Play:1 Dry Kitchen
+      supported_features: 8321599
+      state: playing
+    switch.living_room_living_room_accent_lights_switch_accent_light_couch:
+      friendly_name: Living room | Accent light couch
+      state: 'on'
+    switch.living_room_living_room_accent_lights_switch_accent_light_dining:
+      friendly_name: Living room | Accent light dining
+      state: 'on'
+    switch.living_room_living_room_accent_lights_switch_tv_light:
+      friendly_name: Living room | Tv light
+      state: 'on'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_couch:
+      friendly_name: Living room | Main light couch
+      state: 'on'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_dining:
+      friendly_name: Living room | Main light dining
+      state: 'on'
+    switch.living_room_living_room_main_lights_switch_living_room_main_light_piano:
+      friendly_name: Living room | Main light piano
+      state: 'on'
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_pendant_and_pelmet_lights:
+      friendly_name: Dry kitchen | Pendant and pelmet lights
+      state: 'on'
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_main_lights:
+      friendly_name: Dry kitchen | Main lights
+      state: 'on'
+    switch.wet_kitchen_wet_kitchen_left_switch_dry_kitchen_coffee_bar:
+      friendly_name: Dry Kitchen | Coffee Bar
+      state: 'on'
+    input_boolean.living_aircon_left_power:
+      editable: true
+      friendly_name: Living aircon left power
+      state: 'on'
+    input_boolean.living_aircon_right_power:
+      editable: true
+      friendly_name: Living aircon right power
+      state: 'on'
+    input_number.living_aircon_right_target_temp:
+      min: 18
+      max: 27
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      unit_of_measurement: °C
+      friendly_name: Living aircon right target temp
+      state: '18.0'
+    input_number.living_aircon_left_target_temp:
+      min: 18
+      max: 27
+      step: 1
+      mode: slider
+      initial:
+      editable: true
+      unit_of_measurement: °C
+      friendly_name: Living aircon left target temp
+      state: '18.0'
+  metadata:
+    fan.living_room_inner_fan:
+      entity_only: true
+    fan.living_room_outer_fan:
+      entity_only: true
+    input_number.inner_fan_speed:
+      entity_only: true
+    input_number.outer_fan_speed:
+      entity_only: true
+    media_player.living_room_ceiling_speaker:
+      entity_only: true
+    media_player.kitchen:
+      entity_only: true
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_pendant_and_pelmet_lights:
+      entity_only: true
+    switch.dry_kitchen_first_floor_stairs_switch_dry_kitchen_main_lights:
+      entity_only: true
+    switch.wet_kitchen_wet_kitchen_left_switch_dry_kitchen_coffee_bar:
+      entity_only: true
+- id: '1787025715805'
+  name: Garden
+  entities:
+    switch.living_room_living_room_outdoor_lights_switch_car_porch_plant_spike_lights:
+      friendly_name: Car porch plant spike lights
+      state: 'on'
+    switch.living_room_living_room_outdoor_lights_switch_side_porch_lights:
+      friendly_name: Side porch lights
+      state: 'on'
+    switch.living_room_living_room_outdoor_lights_switch_side_porch_plant_lights:
+      friendly_name: Side porch plant lights
+      state: 'on'
+  metadata: {}
+  icon: mdi:flower-tulip
+- id: '1787062727589'
+  name: MBR Bathing Day/Night
+  entities:
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_main_lights:
+      friendly_name: MBR toilet | Main lights
+      state: 'off'
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_mirror_and_wall_lights:
+      friendly_name: MBR toilet | Mirror and wall lights
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_wc_and_shower_lights:
+      friendly_name: MBR toilet | WC and shower lights
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_left_switch_mbr_walk_in_wardrobe_main_light:
+      friendly_name: MBR | Walk in wardrobe main light
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_left_switch_mbr_walk_in_wardrobe_accent_light:
+      friendly_name: MBR | Walk in wardrobe accent light
+      state: 'on'
+    media_player.toilet_mbr:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.toilet_mbr
+      volume_level: 0.36
+      is_volume_muted: false
+      media_content_id: aac://http://28443.live.streamtheworld.com:80/CLASS95_PREM.aac?tdtok=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImZTeXA4In0.eyJpc3MiOiJ0aXNydiIsInN1YiI6IjIxMDY0IiwiaWF0IjoxNzg5MDk3Mjk3LCJ0ZC1yZWciOmZhbHNlfQ.IFzmtleAIRYDdETDsVP1mjfxTxuMp17vqeCoJ_W6l-U&DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc4OTA5NzI5NywiaXNzIjoidGlzcnYifQ.LkQX-eWMxKiHmslPUU1jtWTu77WbBD2wLcVHsbO7PcY
+      media_content_type: music
+      shuffle: false
+      repeat: 'off'
+      queue_position: 1
+      queue_size: 1
+      device_class: speaker
+      friendly_name: Sonos MBR Toilet
+      supported_features: 8321599
+      media_title: STILL BAD
+      media_artist: LIZZO
+      state: playing
+    cover.mbr_mbr_day_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Day Curtain
+      supported_features: 15
+      state: closed
+    cover.mbr_mbr_side_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Side Curtain
+      supported_features: 15
+      state: closed
+  metadata: {}
+- id: '1787410768611'
+  name: Bedtime
+  entities:
+    climate.kids_bedroom:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 25
+      temperature: 20.5
+      fan_mode: '1'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon Kids Bedroom
+      supported_features: 441
+      state: cool
+    switch.kids_bedroom_streamer:
+      friendly_name: Aircon Kids Bedroom Streamer
+      state: 'off'
+    switch.aircon_kids_bedroom_power:
+      friendly_name: Aircon Kids Bedroom Power
+      state: 'on'
+    switch.kids_bedroom_kids_bedroom_right_switch_kids_bedroom_switch_fan:
+      friendly_name: Kids bedroom | Right switch fan
+      state: 'on'
+    switch.kids_bedroom_kids_bedroom_right_switch_kids_bedroom_switch_pelmet_light:
+      friendly_name: Kids bedroom | Pelmet light switch
+      state: 'off'
+    switch.kids_bedroom_kids_bedroom_right_switch_kids_bedroom_main_lights_switch:
+      friendly_name: Kids bedroom | Main lights switch
+      state: 'off'
+  metadata: {}
+  icon: mdi:bed
+- id: '1789098132674'
+  name: MBR toilet bathing day class95 aircon
+  entities:
+    switch.mbr_toilet_heater_switch:
+      friendly_name: MBR toilet | Heater switch
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_left_switch_mbr_walk_in_wardrobe_main_light:
+      friendly_name: MBR | Walk in wardrobe main light
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_left_switch_turn_all_off:
+      friendly_name: Turn all off
+      state: 'off'
+    switch.mbr_toilet_mbr_toilet_left_switch_mbr_walk_in_wardrobe_accent_light:
+      friendly_name: MBR | Walk in wardrobe accent light
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_main_lights:
+      friendly_name: MBR toilet | Main lights
+      state: 'off'
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_mirror_and_wall_lights:
+      friendly_name: MBR toilet | Mirror and wall lights
+      state: 'on'
+    switch.mbr_toilet_mbr_toilet_right_switch_mbr_toilet_wc_and_shower_lights:
+      friendly_name: MBR toilet | WC and shower lights
+      state: 'on'
+    media_player.toilet_mbr:
+      source_list:
+      - '[Snowfall] Blox Frozen dimension (Leviathan) epic theme [The Courage Of A
+        Warrior]'
+      - 2025抖音新歌 2025流行歌曲【douyin 抖音歌曲2025】抖音歌曲 ♪ 抖音神曲
+      - "2026 抖音最最最火\U0001F3402026 流行歌曲【抖音神曲2026 】「無廣告」抖音神曲2026 \U0001F34040首超好聽的流行歌曲"
+      - 987FM
+      - blofrut
+      - Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+      - Class 95 FM
+      - CNA938
+      - Deportito
+      - Explorer
+      - geome
+      - Gold 90.5 FM
+      - Graze the Roof (In-Game)
+      - Hot TikTok China Music 2025 - Famous Chinese TikTok Song 2025 July (Top TikTok
+        Chinese Hit Songs 2025-2026)
+      - Hungryman Adventures – Launchpad Performance (Gameplay Synced)
+      - kirbeh
+      - Kyler Fav [UPDATE]
+      - mariorabbid
+      - Minecraft Tumble Mini game OST
+      - Neko Atsume 2 BGM - Sunny Nap
+      - OIIA OIIA (Spinning Cat)
+      - Overworld Theme Bah Bah Meme Song (NSMBWii Bitcrushed Old Speaker Lofi Mix)
+      - Plants Vs. Zombies (Original Video Game Soundtrack)
+      - Yes 93.3 FM
+      - 噂する少女達
+      - 1.JGO MYR Play List
+      - 2. JGO Awards
+      - 3. JGO Jeffrey talking
+      - 4. JGO after 10 minutes
+      - 5. JGO Writting Exercise + drop letter
+      - cuphaed
+      - Hwaw chong
+      - Jeff Songs
+      - kyler fav lyrics
+      - polemon music
+      group_members:
+      - media_player.toilet_mbr
+      volume_level: 0.36
+      is_volume_muted: false
+      media_content_id: aac://http://28443.live.streamtheworld.com:80/CLASS95_PREM.aac?tdtok=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImZTeXA4In0.eyJpc3MiOiJ0aXNydiIsInN1YiI6IjIxMDY0IiwiaWF0IjoxNzg5MDk3Mjk3LCJ0ZC1yZWciOmZhbHNlfQ.IFzmtleAIRYDdETDsVP1mjfxTxuMp17vqeCoJ_W6l-U&DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc4OTA5NzI5NywiaXNzIjoidGlzcnYifQ.LkQX-eWMxKiHmslPUU1jtWTu77WbBD2wLcVHsbO7PcY
+      media_content_type: music
+      shuffle: false
+      repeat: 'off'
+      queue_position: 1
+      queue_size: 1
+      device_class: speaker
+      friendly_name: Sonos MBR Toilet
+      supported_features: 8321599
+      media_title: T-SHIRT
+      media_artist: SHONTELLE
+      state: playing
+    climate.mrb_walk_in:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 29
+      temperature: 22
+      fan_mode: Auto
+      hvac_action: idle
+      preset_mode: none
+      swing_mode: 'Off'
+      friendly_name: Aircon MBR Walk-in
+      supported_features: 441
+      state: cool
+    switch.mrb_walk_in_streamer:
+      friendly_name: Aircon MBR Walk-in Streamer
+      state: 'off'
+    switch.aircon_mbr_walk_in_power:
+      friendly_name: Aircon MBR Walk-in Power
+      state: 'on'
+    cover.mbr_mbr_side_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Side Curtain
+      supported_features: 15
+      state: closed
+    cover.mbr_mbr_day_curtain:
+      is_closed: true
+      current_position: 0
+      device_class: curtain
+      friendly_name: MBR Day Curtain
+      supported_features: 15
+      state: closed
+  metadata: {}
+  icon: mdi:shower
+- id: '1790248040078'
+  name: Facade
+  entities:
+    switch.3rd_floor_balcony_floor_lamp_plug:
+      friendly_name: 3rd floor balcony | Floor lamp plug
+      state: 'on'
+    switch.3rd_floor_balcony_floor_lamp_plug_outlet_control_protect:
+      friendly_name: 3rd floor balcony | Floor lamp plug Outlet control protect
+      state: 'off'
+    switch.3rd_floor_balcony_plant_lights_plug:
+      friendly_name: 3rd floor balcony | Plant lights plug
+      state: 'on'
+    switch.3rd_floor_balcony_plant_lights_plug_outlet_control_protect:
+      friendly_name: 3rd floor balcony | Plant lights plug Outlet control protect
+      state: 'off'
+    switch.mbr_mbr_balcony_light_switch_canopy_lights:
+      friendly_name: MBR balcony | Canopy lights
+      state: 'on'
+    switch.mbr_mbr_balcony_light_switch_left_x:
+      friendly_name: Left x
+      state: 'off'
+    switch.mbr_mbr_balcony_light_switch_plant_lights:
+      friendly_name: MBR balcony | Plant lights
+      state: 'on'
+    switch.living_room_living_room_outdoor_lights_switch_car_porch_plant_spike_lights:
+      friendly_name: Car porch plant spike lights
+      state: 'on'
+    switch.living_room_living_room_outdoor_lights_switch_side_porch_lights:
+      friendly_name: Side porch lights
+      state: 'on'
+    switch.living_room_living_room_fans_switch_20_sign:
+      icon: mdi:dice-d20
+      friendly_name: 20 Sign
+      state: 'on'
+  metadata:
+    switch.living_room_living_room_fans_switch_20_sign:
+      entity_only: true
+- id: '1790255152015'
+  name: Mahjong
+  entities:
+    climate.play_room_3:
+      hvac_modes:
+      - fan_only
+      - dry
+      - cool
+      - heat
+      - heat_cool
+      - 'off'
+      min_temp: 7
+      max_temp: 35
+      target_temp_step: 1
+      fan_modes:
+      - Auto
+      - Silence
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      preset_modes:
+      - none
+      - away
+      - eco
+      - boost
+      swing_modes:
+      - 'Off'
+      - Vertical
+      - Horizontal
+      - 3D
+      current_temperature: 29
+      temperature: 20
+      fan_mode: '3'
+      hvac_action: cooling
+      preset_mode: none
+      swing_mode: Vertical
+      friendly_name: Aircon games room
+      supported_features: 441
+      state: cool
+    switch.play_room_3_streamer:
+      friendly_name: Aircon games room Streamer
+      state: 'off'
+    switch.aircon_mahjong_room_power:
+      friendly_name: Aircon games room Power
+      state: 'on'
+    switch.games_room_switch_main_lights:
+      friendly_name: Main lights
+      state: 'on'
+    switch.games_room_switch_slope_lights:
+      friendly_name: Slope lights
+      state: 'off'
+    switch.games_room_switch_games_room_fan:
+      friendly_name: Games room | Fan
+      state: 'on'
+    fan.games_room_games_room_fan:
+      preset_modes:
+      direction: forward
+      percentage: 41
+      percentage_step: 1
+      preset_mode:
+      icon: mdi:ceiling-fan
+      friendly_name: Games room fan
+      supported_features: 53
+      state: 'on'
+    light.games_room_games_room_fan_light:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6500
+      supported_color_modes:
+      - color_temp
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 137
+      - 14
+      xy_color:
+      - 0.598
+      - 0.383
+      icon: mdi:ceiling-fan-light
+      friendly_name: Games room | Fan light
+      supported_features: 0
+      state: 'on'
+  metadata: {}
+  icon: mdi:dice-6

@@ -1,0 +1,43 @@
+blueprint:
+  name: Switch Auto Off
+  description: Turn off a switch after a configurable delay.
+  domain: automation
+
+  input:
+    switch_entity:
+      name: Switch
+      selector:
+        entity:
+          domain: switch
+
+    delay_minutes:
+      name: Delay (minutes)
+      default: 45
+      selector:
+        number:
+          min: 1
+          max: 720
+          step: 1
+          unit_of_measurement: minutes
+
+mode: restart
+
+trigger:
+  - trigger: state
+    entity_id: !input switch_entity
+    to: "on"
+
+variables:
+  switch_entity: !input switch_entity
+
+action:
+  - delay:
+      minutes: !input delay_minutes
+
+  - condition: state
+    entity_id: !input switch_entity
+    state: "on"
+
+  - action: switch.turn_off
+    target:
+      entity_id: !input switch_entity

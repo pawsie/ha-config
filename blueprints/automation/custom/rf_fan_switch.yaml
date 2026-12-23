@@ -1,0 +1,93 @@
+blueprint:
+  name: RF Fan Switch Control
+  description: Single click toggles 4/0. Double click cycles 0/2/4/6.
+  domain: automation
+
+  input:
+    switch_device:
+      name: Switch device
+      selector:
+        device:
+          integration: mqtt
+
+    single_subtype:
+      name: Single click subtype
+      default: single_left
+      selector:
+        text:
+
+    double_subtype:
+      name: Double click subtype
+      default: double_left
+      selector:
+        text:
+
+    fan_speed_helper:
+      name: Fan speed helper
+      selector:
+        entity:
+          domain: input_number
+
+    fan_set_speed_script:
+      name: Fan set speed script
+      selector:
+        entity:
+          domain: script
+
+mode: queued
+max: 5
+
+trigger:
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: !input single_subtype
+    id: single
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: !input double_subtype
+    id: double
+
+condition: []
+
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: single
+        sequence:
+          - action: !input fan_set_speed_script
+            data:
+              speed: >
+                {% if states(fan_speed_helper) | int == 0 %}
+                  4
+                {% else %}
+                  0
+                {% endif %}
+
+      - conditions:
+          - condition: trigger
+            id: double
+        sequence:
+          - variables:
+              current: "{{ states(fan_speed_helper) | int }}"
+              next: >
+                {% if current == 0 %}
+                  2
+                {% elif current == 2 %}
+                  4
+                {% elif current == 4 %}
+                  6
+                {% else %}
+                  0
+                {% endif %}
+          - action: !input fan_set_speed_script
+            data:
+              speed: "{{ next }}"
+
+variables:
+  fan_speed_helper: !input fan_speed_helper

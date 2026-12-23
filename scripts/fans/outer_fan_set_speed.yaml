@@ -1,0 +1,51 @@
+outer_fan_set_speed:
+  alias: Outer Fan Set Speed
+  mode: restart
+  description: ""
+  fields:
+    speed:
+      selector:
+        number:
+          min: 0
+          max: 6
+          step: 1
+      default: 3
+  sequence:
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: "{{ speed | int == 0 }}"
+          sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.outer_fan_speed
+              data:
+                value: 0
+        - conditions:
+            - condition: template
+              value_template: "{{ speed | int > 0 }}"
+          sequence:
+            - if:
+                - condition: state
+                  entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+                  state: "off"
+              then:
+                - action: switch.turn_on
+                  target:
+                    entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+                - delay:
+                    milliseconds: 800
+            - action: remote.send_command
+              target:
+                entity_id: remote.rf_remote_living_room
+              data:
+                device: living_room_outer_fan
+                command: living_room_outer_fan_speed_{{ speed | int }}
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.outer_fan_speed
+              data:
+                value: "{{ speed | int }}"

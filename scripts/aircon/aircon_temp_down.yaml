@@ -1,0 +1,22 @@
+aircon_temp_down:
+  alias: Aircon temp down
+  mode: parallel
+  fields:
+    climate_entity:
+      name: Climate entity
+    temp_helper:
+      name: Temp helper
+  sequence:
+  - variables:
+      current: '{{ states(temp_helper) | float }}'
+      new_temp: '{{ [current - 1, 18] | max }}'
+  - action: input_number.set_value
+    target:
+      entity_id: '{{ temp_helper }}'
+    data:
+      value: '{{ new_temp }}'
+  - action: climate.set_temperature
+    target:
+      entity_id: '{{ climate_entity }}'
+    data:
+      temperature: '{{ new_temp }}'

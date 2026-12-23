@@ -1,0 +1,54 @@
+kids_bedroom_aircon_panel_18:
+  alias: Kids Bedroom Aircon Panel - 18
+  mode: queued
+  sequence:
+    - action: script.kids_bedroom_aircon_ir_18
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.kids_bedroom_aircon_preset
+      data:
+        option: "18"
+
+kids_bedroom_aircon_panel_21:
+  alias: Kids Bedroom Aircon Panel - 21
+  mode: queued
+  sequence:
+    - action: script.kids_bedroom_aircon_ir_21
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.kids_bedroom_aircon_preset
+      data:
+        option: "21"
+
+kids_bedroom_aircon_panel_24:
+  alias: Kids Bedroom Aircon Panel - 24
+  mode: queued
+  sequence:
+    - action: script.kids_bedroom_aircon_ir_24
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.kids_bedroom_aircon_preset
+      data:
+        option: "24"
+
+kids_bedroom_aircon_panel_27:
+  alias: Kids Bedroom Aircon Panel - 27
+  mode: queued
+  sequence:
+    - action: script.kids_bedroom_aircon_ir_27
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.kids_bedroom_aircon_preset
+      data:
+        option: "27"
+
+kids_bedroom_aircon_panel_off:
+  alias: Kids Bedroom Aircon Panel - Off
+  mode: queued
+  sequence:
+    - action: script.kids_bedroom_aircon_ir_off
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.kids_bedroom_aircon_preset
+      data:
+        option: "Off"

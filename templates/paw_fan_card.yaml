@@ -1,0 +1,265 @@
+paw_fan_card:
+  variables:
+    - entity
+    - name
+    - speed_helper
+    - relay_switch
+  card:
+    type: custom:button-card
+    entity: "[[speed_helper]]"
+    show_icon: false
+    show_name: false
+    show_state: false
+    tap_action:
+      action: none
+    styles:
+      card:
+        - padding: 22px 24px 26px 24px
+        - border-radius: 18px
+        - background: var(--ha-card-background)
+        - box-shadow: none
+        - --paw-active-color: "#5AC8FA"
+      grid:
+        - grid-template-areas: '"header" "buttons"'
+        - grid-template-columns: 1fr
+        - grid-template-rows: auto auto
+        - row-gap: 26px
+      custom_fields:
+        header:
+          - align-self: start
+        buttons:
+          - align-self: start
+    custom_fields:
+      header:
+        card:
+          type: custom:button-card
+          entity: "[[entity]]"
+          name: "[[name]]"
+          icon: mdi:ceiling-fan
+          show_label: true
+          label: |
+            [[[
+                const relay = states['[[relay_switch]]'];
+
+                if (!relay)
+                  return "Unavailable";
+
+                return relay.state === "on"
+                  ? "On"
+                  : "Off";
+            ]]]
+          tap_action:
+            action: toggle
+            entity: "[[relay_switch]]"
+          styles:
+            card:
+              - background: transparent
+              - box-shadow: none
+              - border: none
+              - padding: 0
+            grid:
+              - grid-template-areas: '"i n" "i l"'
+              - grid-template-columns: 80px 1fr
+              - grid-template-rows: 38px 28px
+            img_cell:
+              - width: 68px
+              - height: 68px
+              - border-radius: 50%
+              - background: rgba(255,255,255,.12)
+              - justify-self: start
+            icon:
+              - width: 48px
+              - transform: translateY(2px)
+              - color: |
+                  [[[
+                    const relay = states['[[relay_switch]]'];
+                    
+                    return relay && relay.state === "on"
+                      ? "var(--paw-active-color)"
+                      : "rgba(255,255,255,.35)";
+                  ]]]
+            name:
+              - justify-self: start
+              - font-size: 28px
+              - font-weight: 700
+              - margin: 10px
+            label:
+              - justify-self: start
+              - font-size: 22px
+              - color: var(--secondary-text-color)
+              - margin: 10px
+      buttons:
+        card:
+          type: grid
+          columns: 4
+          square: false
+          card_mod:
+            style: |
+              #root {
+                gap: 16px !important;
+              }
+          cards:
+            - type: custom:button-card
+              entity: "[[speed_helper]]"
+              show_name: true
+              show_icon: false
+              name: "0"
+              tap_action:
+                action: call-service
+                service: fan.turn_off
+                target:
+                  entity_id: "[[entity]]"
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.16)
+                  - border: 0
+                icon:
+                  - width: 36px
+                  - color: white
+                name:
+                  - color: white
+                  - font-size: 28px
+                  - font-weight: 700
+              state:
+                - operator: template
+                  value: |
+                    [[[
+                      const relay = states['[[relay_switch]]'];
+                      return !relay || relay.state === "off";
+                    ]]]
+                  styles:
+                    card:
+                      - background: rgba(190,190,190,.85)
+                    icon:
+                      - color: white
+            - type: custom:button-card
+              entity: "[[speed_helper]]"
+              show_name: true
+              show_icon: false
+              name: "1"
+              tap_action:
+                action: call-service
+                service: script.paw_fan_set_speed
+                data:
+                  fan_entity: "[[entity]]"
+                  speed_helper: "[[speed_helper]]"
+                  speed: 1
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.16)
+                  - border: 0
+                icon:
+                  - width: 36px
+                  - color: white
+                name:
+                  - color: white
+                  - font-size: 28px
+                  - font-weight: 700
+              state:
+                - operator: template
+                  value: |
+                    [[[
+                      const relay = states['[[relay_switch]]'];
+                      if (!relay || relay.state === "off") return false;
+
+                      const h = states['[[speed_helper]]'];
+                      return h && Number(h.state) >= 1 && Number(h.state) <= 3;
+                    ]]]
+                  styles:
+                    card:
+                      - background: var(--paw-active-color)
+                    icon:
+                      - color: white
+            - type: custom:button-card
+              entity: "[[speed_helper]]"
+              show_name: true
+              show_icon: false
+              name: "2"
+              tap_action:
+                action: call-service
+                service: script.paw_fan_set_speed
+                data:
+                  fan_entity: "[[entity]]"
+                  speed_helper: "[[speed_helper]]"
+                  speed: 2
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.16)
+                  - border: 0
+                icon:
+                  - width: 36px
+                  - color: white
+                name:
+                  - color: white
+                  - font-size: 28px
+                  - font-weight: 700
+              state:
+                - operator: template
+                  value: |
+                    [[[
+                      const relay = states['[[relay_switch]]'];
+                      if (!relay || relay.state === "off") return false;
+
+                      const h = states['[[speed_helper]]'];
+                      return h && Number(h.state) >= 4 && Number(h.state) <= 5;
+                    ]]]
+                  styles:
+                    card:
+                      - background: var(--paw-active-color)
+                    icon:
+                      - color: white
+            - type: custom:button-card
+              entity: "[[speed_helper]]"
+              show_name: true
+              show_icon: false
+              name: "3"
+              tap_action:
+                action: call-service
+                service: script.paw_fan_set_speed
+                data:
+                  fan_entity: "[[entity]]"
+                  speed_helper: "[[speed_helper]]"
+                  speed: 3
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.16)
+                  - border: 0
+                icon:
+                  - width: 36px
+                  - color: white
+                name:
+                  - color: white
+                  - font-size: 28px
+                  - font-weight: 700
+              state:
+                - operator: template
+                  value: |
+                    [[[
+                      const relay = states['[[relay_switch]]'];
+                      if (!relay || relay.state === "off") return false;
+
+                      const h = states['[[speed_helper]]'];
+                      return h && Number(h.state) === 6;
+                    ]]]
+                  styles:
+                    card:
+                      - background: var(--paw-active-color)
+                    icon:
+                      - color: white
+    card_mod:
+      style: |
+        ha-card {
+          padding: 10px 24px 24px 24px;   /* Top Right Bottom Left */
+          border-radius: 18px;
+          background: var(--ha-card-background);
+          border: 1px solid rgba(255,255,255,.40);
+          --paw-active-color: #5AC8FA;
+        }

@@ -1,0 +1,65 @@
+blueprint:
+  name: Switch Auto On at Scheduled Time
+  description: Turn on selected switches at a chosen time on selected weekdays.
+  domain: automation
+
+  input:
+    switches:
+      name: Switches
+      description: Select one or more switches.
+      selector:
+        entity:
+          domain: switch
+          multiple: true
+
+    start_time:
+      name: Turn-on time
+      description: Time to turn the switch on.
+      selector:
+        time:
+
+    weekdays:
+      name: Days of the week
+      description: Select the days when the schedule should run.
+      default:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+        - sat
+        - sun
+      selector:
+        select:
+          multiple: true
+          mode: list
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+
+mode: single
+
+triggers:
+  - trigger: time
+    at: !input start_time
+
+conditions:
+  - condition: time
+    weekday: !input weekdays
+
+actions:
+  - action: switch.turn_on
+    target:
+      entity_id: !input switches

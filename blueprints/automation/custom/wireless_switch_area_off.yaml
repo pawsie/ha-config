@@ -1,0 +1,54 @@
+blueprint:
+  name: Wireless switch turns selected areas off
+  description: >
+    Call the reusable area shutdown script when a selected MQTT button
+    action is received.
+  domain: automation
+  input:
+    mqtt_topic:
+      name: MQTT Topic
+      selector:
+        text:
+
+    button_action:
+      name: Button Action
+      default: single_left
+      selector:
+        select:
+          options:
+            - single_left
+            - single_right
+            - double_left
+            - double_right
+            - hold_left
+            - hold_right
+            - release_left
+            - release_right
+            - single
+            - double
+            - hold
+            - release
+            - single_wireless
+            - double_wireless
+            - wireless_hold
+            - wireless_release
+            - slider_up
+            - slider_down
+
+    areas:
+      name: Areas
+      selector:
+        area:
+          multiple: true
+
+mode: single
+
+trigger:
+  - platform: mqtt
+    topic: !input mqtt_topic
+    payload: !input button_action
+
+action:
+  - action: script.areas_all_off
+    data:
+      areas: !input areas

@@ -1,0 +1,9 @@
+kids_bedroom_fan_ir_oscillate:
+  alias: Kids Bedroom Fan - Oscillate
+  mode: single
+  sequence:
+    - action: mqtt.publish
+      data:
+        topic: "zigbee2mqtt/Kids bedroom | IR Remote/set"
+        payload: >-
+          {"ir_code_to_send":"B+QN5A1gA5EKgANAAcALwAcDyANgA8ALQAdAAUATQAHAD+ADAcAT4AMjB6qa5A3kDWADQBtAA0ABQAfgAwNAAeAHD0ABQEdAF+AHAeADEwfIA2ADkQpgAw=="}

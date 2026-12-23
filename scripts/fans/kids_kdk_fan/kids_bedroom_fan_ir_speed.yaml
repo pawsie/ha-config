@@ -1,0 +1,9 @@
+kids_bedroom_fan_ir_speed:
+  alias: Kids Bedroom Fan - Speed
+  mode: single
+  sequence:
+    - action: mqtt.publish
+      data:
+        topic: "zigbee2mqtt/Kids bedroom | IR Remote/set"
+        payload: >-
+          {"ir_code_to_send":"B98N3w1vA3wKgANAAcAL4A8H4AMBQCPgFwFAIweKmt8N3w1vA0ALQANAAUAH4BMD4AMBQCfgFwEDfApvAw=="}

@@ -1,0 +1,109 @@
+blueprint:
+  name: PAW - Aircon 3-Level Controller
+  description: >
+    Reusable 3-level aircon controller using learned IR presets.
+
+    Level 1 = 18°C / Fan 5
+    Level 2 = 21°C / Fan 3
+    Level 3 = 24°C / Fan 1
+
+    When the level helper changes, the corresponding IR command
+    is sent immediately.
+
+  domain: automation
+
+  input:
+    level_helper:
+      name: Level Helper
+      description: Input number using levels 1, 2 and 3.
+      selector:
+        entity:
+          domain: input_number
+
+    remote_entity:
+      name: IR Remote
+      description: BroadLink remote entity used to transmit IR.
+      selector:
+        entity:
+          domain: remote
+
+    remote_device:
+      name: Learned IR Device Name
+      default: aircon
+      selector:
+        text:
+
+    command_low:
+      name: Level 1 Command
+      description: 18°C / Fan 5
+      default: 18_fan5
+      selector:
+        text:
+
+    command_medium:
+      name: Level 2 Command
+      description: 21°C / Fan 3
+      default: 21_fan3
+      selector:
+        text:
+
+    command_high:
+      name: Level 3 Command
+      description: 24°C / Fan 1
+      default: 24_fan1
+      selector:
+        text:
+
+mode: restart
+max_exceeded: silent
+
+variables:
+  level_helper: !input level_helper
+  remote_entity: !input remote_entity
+  remote_device: !input remote_device
+  command_low: !input command_low
+  command_medium: !input command_medium
+  command_high: !input command_high
+
+triggers:
+  - trigger: state
+    entity_id: !input level_helper
+    id: apply_level
+
+actions:
+  - variables:
+      level: "{{ states(level_helper) | int(2) }}"
+
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ level == 1 }}"
+        sequence:
+          - action: remote.send_command
+            target:
+              entity_id: "{{ remote_entity }}"
+            data:
+              device: "{{ remote_device }}"
+              command: "{{ command_low }}"
+
+      - conditions:
+          - condition: template
+            value_template: "{{ level == 2 }}"
+        sequence:
+          - action: remote.send_command
+            target:
+              entity_id: "{{ remote_entity }}"
+            data:
+              device: "{{ remote_device }}"
+              command: "{{ command_medium }}"
+
+      - conditions:
+          - condition: template
+            value_template: "{{ level == 3 }}"
+        sequence:
+          - action: remote.send_command
+            target:
+              entity_id: "{{ remote_entity }}"
+            data:
+              device: "{{ remote_device }}"
+              command: "{{ command_high }}"

@@ -1,0 +1,26 @@
+secrets.yaml
+known_devices.yaml
+*.key
+*.pem
+*.crt
+.cloud/
+.google.token
+.storage/
+# Databases, logs & caches
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+*.log.fault
+deps/
+tts/
+__pycache__/
+*.pyc
+.HA_VERSION
+.uuid
+backups/
+zigbee2mqtt/log/
+
+.cache/
+zigbee2mqtt/

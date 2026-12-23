@@ -1,0 +1,102 @@
+blueprint:
+  name: Fan Power On - Wait and Set Speed
+  description: >
+    When a wall switch or relay turns on, wait for the smart fan to become
+    available, then set it to a selected startup percentage.
+
+    Suitable for a smart fan whose power is controlled by a non-decoupled
+    wall switch. When the switch is off, the fan may appear unavailable.
+
+  domain: automation
+
+  input:
+    power_switch:
+      name: Fan Power Switch
+      description: >
+        The wall-switch relay supplying power to the smart fan.
+      selector:
+        entity:
+          domain: switch
+
+    fan_entity:
+      name: Smart Fan
+      description: >
+        The fan entity that becomes available after the power switch is on.
+      selector:
+        entity:
+          domain: fan
+
+    startup_percentage:
+      name: Startup Percentage
+      description: >
+        Fan percentage to set after the fan reconnects.
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          mode: slider
+          unit_of_measurement: "%"
+
+    availability_timeout:
+      name: Reconnection Timeout
+      description: >
+        Maximum number of seconds to wait for the fan to become available.
+      default: 20
+      selector:
+        number:
+          min: 5
+          max: 60
+          step: 1
+          mode: box
+          unit_of_measurement: seconds
+
+    settling_delay:
+      name: Settling Delay
+      description: >
+        Extra delay after the fan becomes available before setting its speed.
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 10
+          step: 0.5
+          mode: box
+          unit_of_measurement: seconds
+
+mode: restart
+
+trigger:
+  - platform: state
+    entity_id: !input power_switch
+    to: "on"
+
+variables:
+  fan_entity: !input fan_entity
+  startup_percentage: !input startup_percentage
+  availability_timeout: !input availability_timeout
+  settling_delay: !input settling_delay
+
+actions:
+  - wait_template: >
+      {{ states(fan_entity) not in ['unavailable', 'unknown'] }}
+    timeout:
+      seconds: "{{ availability_timeout | int(30) }}"
+    continue_on_timeout: false
+
+  - delay:
+      seconds: "{{ boot_delay | int(5) }}"
+
+  - action: fan.turn_on
+    target:
+      entity_id: !input fan_entity
+
+  - delay:
+      seconds: 1
+
+  - action: fan.set_percentage
+    target:
+      entity_id: !input fan_entity
+    data:
+      percentage: "{{ startup_percentage | int(60) }}"

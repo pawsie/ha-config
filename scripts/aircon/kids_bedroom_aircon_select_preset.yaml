@@ -1,0 +1,45 @@
+
+kids_bedroom_aircon_select_preset:
+  alias: Kids Bedroom Aircon - Select Preset
+  mode: queued
+
+  fields:
+    preset:
+      description: One of 18, 21, 24, 27, Off
+      required: true
+      example: "24"
+
+  sequence:
+    - variables:
+        selected: "{{ preset | default('Off', true) | string | trim }}"
+        current: "{{ states('input_select.kids_bedroom_aircon_preset') }}"
+
+    - condition: template
+      value_template: "{{ selected in ['18', '21', '24', '27', 'Off'] }}"
+
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.kids_bedroom_aircon_preset
+      data:
+        option: "{{ selected }}"
+
+    - if:
+        - condition: template
+          value_template: "{{ selected == current }}"
+      then:
+        - choose:
+            - conditions: "{{ selected == '18' }}"
+              sequence:
+                - action: script.kids_bedroom_aircon_ir_18
+            - conditions: "{{ selected == '21' }}"
+              sequence:
+                - action: script.kids_bedroom_aircon_ir_21
+            - conditions: "{{ selected == '24' }}"
+              sequence:
+                - action: script.kids_bedroom_aircon_ir_24
+            - conditions: "{{ selected == '27' }}"
+              sequence:
+                - action: script.kids_bedroom_aircon_ir_27
+            - conditions: "{{ selected == 'Off' }}"
+              sequence:
+                - action: script.kids_bedroom_aircon_ir_off

@@ -1,0 +1,31 @@
+camera:
+  - platform: ffmpeg
+    name: CCTV Car Porch Left
+    input: rtsp://admin:Kirin0275@192.168.1.251:554/Streaming/Channels/102
+  - platform: ffmpeg
+    name: CCTV Ping Pong
+    input: rtsp://admin:Kirin0275@192.168.1.251:554/Streaming/Channels/202
+  - platform: ffmpeg
+    name: CCTV Living Room
+    input: rtsp://admin:Kirin0275@192.168.1.251:554/Streaming/Channels/302
+  - platform: ffmpeg
+    name: CCTV Backyard
+    input: rtsp://admin:Kirin0275@192.168.1.251:554/Streaming/Channels/402
+  - platform: ffmpeg
+    name: CCTV Car Porch Right
+    input: rtsp://admin:Kirin0275@192.168.1.251:554/Streaming/Channels/502
+  - platform: ffmpeg
+    name: CCTV 2nd Floor Landing
+    input: rtsp://admin:Kirin0275@192.168.1.251:554/Streaming/Channels/602
+  - platform: ffmpeg
+    name: CCTV Side Setback
+    input: rtsp://admin:Kirin0275@192.168.1.251:554/Streaming/Channels/702
+  - platform: ffmpeg
+    name: CCTV Kitchen
+    input: rtsp://admin:Kirin0275@192.168.1.251:554/Streaming/Channels/802
+
+binary_sensor:
+  - platform: hikvision
+    host: 192.168.1.251
+    username: admin
+    password: Kirin0275

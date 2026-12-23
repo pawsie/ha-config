@@ -1,0 +1,278 @@
+blueprint:
+  name: Decoupled Fan Switch - Single Toggle Double Cycle
+  description: >
+    Single press toggles fan.
+    Double press cycles default (60) → 100 → 21 → 60
+  domain: automation
+
+  input:
+    switch_device:
+      name: Switch Device
+      selector:
+        device:
+          integration: mqtt
+
+    button_position:
+      name: Button Position
+      default: center
+      selector:
+        select:
+          options:
+            - left
+            - center
+            - right
+            - top
+            - bottom
+
+    fan_entity:
+      name: Fan Entity
+      selector:
+        entity:
+          domain: fan
+
+    percentage:
+      name: Default Percentage
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+
+    speed_helper:
+      name: Speed Helper (optional)
+      description: Leave empty if this fan doesn't use a helper.
+      default: ""
+      selector:
+        entity:
+          domain: input_number
+
+mode: single
+
+variables:
+  fan_entity: !input fan_entity
+  percentage: !input percentage
+  speed_helper: !input speed_helper
+
+  button_position: !input button_position
+  single_trigger_id: "single_{{ button_position }}"
+  double_trigger_id: "double_{{ button_position }}"
+
+trigger:
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_left
+    id: single_left
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_center
+    id: single_center
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_right
+    id: single_right
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_top
+    id: single_top
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_bottom
+    id: single_bottom
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: double_left
+    id: double_left
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: double_center
+    id: double_center
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: double_right
+    id: double_right
+
+condition:
+  - condition: template
+    value_template: >
+      {{ trigger.id in [single_trigger_id, double_trigger_id] }}
+
+action:
+  - choose:
+
+      # -----------------------------
+      # SINGLE PRESS
+      # -----------------------------
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.id == single_trigger_id }}"
+        sequence:
+
+          - choose:
+
+              # Fan currently OFF
+              - conditions:
+                  - condition: template
+                    value_template: >
+                      {{ states(fan_entity) in
+                        ['off', 'unavailable', 'unknown']
+                        or state_attr(fan_entity, 'percentage') | int(0) < 5 }}
+                sequence:
+                  - service: fan.turn_on
+                    target:
+                      entity_id: !input fan_entity
+
+                  - service: fan.set_percentage
+                    target:
+                      entity_id: !input fan_entity
+                    data:
+                      percentage: "{{ percentage | int }}"
+
+                  - choose:
+                      - conditions:
+                          - "{{ speed_helper != '' }}"
+                        sequence:
+                          - service: input_number.set_value
+                            target:
+                              entity_id: "{{ speed_helper }}"
+                            data:
+                              value: 2
+
+            # Fan currently ON
+            default:
+              - service: fan.turn_off
+                target:
+                  entity_id: !input fan_entity
+
+              - choose:
+                  - conditions:
+                      - "{{ speed_helper != '' }}"
+                    sequence:
+                      - service: input_number.set_value
+                        target:
+                          entity_id: "{{ speed_helper }}"
+                        data:
+                          value: 0
+
+      # -----------------------------
+      # DOUBLE PRESS
+      # -----------------------------
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.id == double_trigger_id }}"
+        sequence:
+
+          - choose:
+
+              # Fan OFF → Speed 2
+              - conditions:
+                  - condition: state
+                    entity_id: !input fan_entity
+                    state: "off"
+                sequence:
+                  - service: fan.turn_on
+                    target:
+                      entity_id: !input fan_entity
+
+                  - service: fan.set_percentage
+                    target:
+                      entity_id: !input fan_entity
+                    data:
+                      percentage: "{{ percentage | int }}"
+
+                  - choose:
+                      - conditions:
+                          - "{{ speed_helper != '' }}"
+                        sequence:
+                          - service: input_number.set_value
+                            target:
+                              entity_id: "{{ speed_helper }}"
+                            data:
+                              value: 2
+
+              # Speed 1 → Speed 2
+              - conditions:
+                  - condition: numeric_state
+                    entity_id: !input fan_entity
+                    attribute: percentage
+                    below: 34
+                sequence:
+                  - service: fan.set_percentage
+                    target:
+                      entity_id: !input fan_entity
+                    data:
+                      percentage: "{{ percentage | int }}"
+
+                  - choose:
+                      - conditions:
+                          - "{{ speed_helper != '' }}"
+                        sequence:
+                          - service: input_number.set_value
+                            target:
+                              entity_id: "{{ speed_helper }}"
+                            data:
+                              value: 2
+
+              # Speed 2 → Speed 3
+              - conditions:
+                  - condition: numeric_state
+                    entity_id: !input fan_entity
+                    attribute: percentage
+                    below: 85
+                sequence:
+                  - service: fan.set_percentage
+                    target:
+                      entity_id: !input fan_entity
+                    data:
+                      percentage: 100
+
+                  - choose:
+                      - conditions:
+                          - "{{ speed_helper != '' }}"
+                        sequence:
+                          - service: input_number.set_value
+                            target:
+                              entity_id: "{{ speed_helper }}"
+                            data:
+                              value: 3
+
+            # Speed 3 → Speed 1
+            default:
+              - service: fan.set_percentage
+                target:
+                  entity_id: !input fan_entity
+                data:
+                  percentage: 21
+
+              - choose:
+                  - conditions:
+                      - "{{ speed_helper != '' }}"
+                    sequence:
+                      - service: input_number.set_value
+                        target:
+                          entity_id: "{{ speed_helper }}"
+                        data:
+                          value: 1

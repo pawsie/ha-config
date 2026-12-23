@@ -1,0 +1,17 @@
+send_latest_gate_photo_to_telegram:
+  sequence:
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
+  - action: telegram_bot.send_photo
+    metadata: {}
+    data:
+      verify_ssl: true
+      file: /media/gate_outdoor_station/snapshot.jpg
+      config_entry_id: 01KK9DJMDR0JFY33R0QH18FANR
+      entity_id: notify.home_alerts_home_alerts_chat_1003761547417
+      caption: Someone is at the gate doorbell
+  alias: Send latest gate photo to telegram
+  description: ''

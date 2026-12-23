@@ -1,0 +1,1105 @@
+sonos_announce_someone_pressed_gate_doorbell:
+  alias: Sonos announce someone pressed gate doorbell
+  mode: single
+  sequence:
+  - target:
+      entity_id: tts.google_translate_en_com
+    data:
+      media_player_entity_id:
+      - media_player.living_room_ceiling_speaker
+      - media_player.toilet_mbr
+      - media_player.kitchen
+      - media_player.ping_pong_area
+      - media_player.mbr_sound_bar
+      - media_player.sonos_movie_room_sound_bar
+      message: Someone pressed the gate doorbell.
+    action: tts.speak
+notify_paw_phone_with_doorbell_snapshot:
+  sequence:
+  - action: notify.mobile_app_paw_phone_14
+    metadata: {}
+    data:
+      message: Someone pressed the gate doorbell
+      title: Gate doorbell
+      data:
+        image: /media/local/gate_outdoor_station/snapshot.jpg
+  alias: Notify paw phone with doorbell snapshot
+  description: ''
+notify_jeff_phone_with_doorbell_snapshot:
+  sequence:
+  - action: notify.mobile_app_iphone_13_pro_max_2
+    metadata: {}
+    data:
+      message: Someone pressed the gate doorbell
+      title: Gate doorbell
+      data:
+        image: /media/local/gate_outdoor_station/snapshot.jpg
+  alias: Notify jeff phone with doorbell snapshot
+  description: ''
+send_latest_gate_photo_to_telegram:
+  sequence:
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
+  - action: telegram_bot.send_photo
+    metadata: {}
+    data:
+      verify_ssl: true
+      file: /media/gate_outdoor_station/snapshot.jpg
+      config_entry_id: 01KK9DJMDR0JFY33R0QH18FANR
+      entity_id: notify.home_alerts_home_alerts_chat_1003761547417
+      caption: Someone is at the gate doorbell
+  alias: Send latest gate photo to telegram
+  description: ''
+inner_fan_set_speed:
+  alias: Inner Fan Set Speed
+  mode: restart
+  fields:
+    speed:
+      name: Speed
+  sequence:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ speed | int == 0 }}'
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.inner_fan_speed
+        data:
+          value: 0
+    - conditions:
+      - condition: template
+        value_template: '{{ speed | int > 0 }}'
+      sequence:
+      - if:
+        - condition: state
+          entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan
+          state: 'off'
+        then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan
+        - delay:
+            milliseconds: 800
+      - action: remote.send_command
+        target:
+          entity_id: remote.rf_remote_living_room
+        data:
+          device: living_room_inner_fan
+          command: living_room_inner_fan_speed_{{ speed | int }}
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.inner_fan_speed
+        data:
+          value: '{{ speed | int }}'
+outer_fan_set_speed:
+  alias: Outer Fan Set Speed
+  mode: restart
+  description: ''
+  fields:
+    speed:
+      selector:
+        number:
+          min: 0
+          max: 6
+          step: 1
+      default: 3
+  sequence:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ speed | int == 0 }}'
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.outer_fan_speed
+        data:
+          value: 0
+    - conditions:
+      - condition: template
+        value_template: '{{ speed | int > 0 }}'
+      sequence:
+      - if:
+        - condition: state
+          entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+          state: 'off'
+        then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+        - delay:
+            milliseconds: 800
+      - action: remote.send_command
+        target:
+          entity_id: remote.rf_remote_living_room
+        data:
+          device: living_room_outer_fan
+          command: living_room_outer_fan_speed_{{ speed | int }}
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.outer_fan_speed
+        data:
+          value: '{{ speed | int }}'
+aircon_temp_down:
+  alias: Aircon temp down
+  mode: parallel
+  fields:
+    climate_entity:
+      name: Climate entity
+    temp_helper:
+      name: Temp helper
+  sequence:
+  - variables:
+      current: '{{ states(temp_helper) | float }}'
+      new_temp: '{{ [current - 1, 18] | max }}'
+  - action: input_number.set_value
+    target:
+      entity_id: '{{ temp_helper }}'
+    data:
+      value: '{{ new_temp }}'
+  - action: climate.set_temperature
+    target:
+      entity_id: '{{ climate_entity }}'
+    data:
+      temperature: '{{ new_temp }}'
+aircon_temp_up:
+  alias: Aircon temp up
+  mode: parallel
+  fields:
+    climate_entity:
+      name: Climate entity
+    temp_helper:
+      name: Temp helper
+  sequence:
+  - variables:
+      current: '{{ states(temp_helper) | float }}'
+      new_temp: '{{ [current + 1, 27] | min }}'
+  - action: input_number.set_value
+    target:
+      entity_id: '{{ temp_helper }}'
+    data:
+      value: '{{ new_temp }}'
+  - action: climate.set_temperature
+    target:
+      entity_id: '{{ climate_entity }}'
+    data:
+      temperature: '{{ new_temp }}'
+aircon_turn_on_fast:
+  alias: Aircon turn on fast
+  mode: parallel
+  fields:
+    climate_entity:
+      name: Climate entity
+    power_helper:
+      name: Power helper
+    temp_helper:
+      name: Temp Helper
+  sequence:
+  - action: input_boolean.turn_on
+    target:
+      entity_id: '{{ power_helper }}'
+  - action: climate.turn_on
+    target:
+      entity_id: '{{ climate_entity }}'
+  - delay:
+      milliseconds: 300
+  - action: climate.set_temperature
+    target:
+      entity_id: '{{ climate_entity }}'
+    data:
+      temperature: '{{ states(temp_helper) | int }}'
+aircon_turn_off_fast:
+  alias: Aircon turn off fast
+  mode: parallel
+  fields:
+    climate_entity:
+      name: Climate entity
+    power_helper:
+      name: Power helper
+  sequence:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: '{{ power_helper }}'
+  - action: climate.turn_off
+    target:
+      entity_id: '{{ climate_entity }}'
+  - delay:
+      milliseconds: 300
+paw_fan_set_speed:
+  alias: PAW fan set speed
+  mode: restart
+  fields:
+    fan_entity:
+      name: Fan entity
+    relay_switch:
+      name: Relay switch
+    speed_helper:
+      name: Speed helper
+    speed:
+      name: Speed
+  sequence:
+  - variables:
+      percentage: '{% set s = speed | int %} {% if s == 1 %}40 {% elif s == 2 %}70
+        {% elif s == 3 %}100 {% else %}0 {% endif %}
+
+        '
+      helper_value: '{% set s = speed | int %} {% if s == 1 %}3 {% elif s == 2 %}5
+        {% elif s == 3 %}6 {% else %}0 {% endif %}
+
+        '
+  - action: input_number.set_value
+    target:
+      entity_id: '{{ speed_helper }}'
+    data:
+      value: '{{ helper_value | int }}'
+  - if:
+    - condition: template
+      value_template: '{{ is_state(relay_switch, ''off'') }}'
+    then:
+    - action: switch.turn_on
+      target:
+        entity_id: '{{ relay_switch }}'
+    - delay:
+        milliseconds: 700
+  - action: fan.set_percentage
+    target:
+      entity_id: '{{ fan_entity }}'
+    data:
+      percentage: '{{ percentage | int }}'
+area_all_off:
+  alias: Area All Off
+  mode: parallel
+  fields:
+    areas:
+      name: Areas
+  sequence:
+  - variables:
+      area_entities_list: '{{ areas | map(''area_entities'') | sum(start=[]) }}
+
+        '
+      lighting_entities: "{{\n  label_entities('Lighting')\n  | select('in', area_entities_list)\n
+        \ | list\n}}\n"
+      heater_switches: "{{\n  area_entities_list\n  | select('match', '^switch\\\\..*heater_switch')\n
+        \ | list\n}}\n"
+  - action: homeassistant.turn_off
+    target:
+      entity_id: '{{ lighting_entities + heater_switches }}'
+  - action: climate.turn_off
+    target:
+      area_id: '{{ areas }}'
+set_scene:
+  alias: Set scene
+  mode: parallel
+  fields:
+    lighting:
+      name: Lighting
+      description: Lights and/or switches to turn on.
+      selector:
+        entity:
+          multiple: true
+          filter:
+          - domain: light
+          - domain: switch
+    fans:
+      name: Fans
+      selector:
+        entity:
+          domain: fan
+          multiple: true
+    fan_percentage:
+      name: Fan Speed (%)
+      default: 40
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+    aircons:
+      name: Airconditioners
+      selector:
+        entity:
+          domain: climate
+          multiple: true
+    aircon_temperature:
+      name: Aircon Temperature
+      default: 24
+      selector:
+        number:
+          min: 16
+          max: 30
+          step: 1
+    sonos:
+      name: Sonos Speaker
+      required: false
+      selector:
+        entity:
+          domain: media_player
+    playlist:
+      name: Playlist / Media Content ID
+      required: false
+      selector:
+        text:
+  sequence:
+  - if:
+    - condition: template
+      value_template: '{{ lighting | default([]) | count > 0 }}'
+    then:
+    - action: homeassistant.turn_on
+      target:
+        entity_id: '{{ lighting }}'
+  - if:
+    - condition: template
+      value_template: '{{ fans | default([]) | count > 0 }}'
+    then:
+    - action: fan.set_percentage
+      target:
+        entity_id: '{{ fans }}'
+      data:
+        percentage: '{{ fan_percentage | int }}'
+  - if:
+    - condition: template
+      value_template: '{{ aircons | default([]) | count > 0 }}'
+    then:
+    - action: climate.turn_on
+      target:
+        entity_id: '{{ aircons }}'
+    - action: climate.set_temperature
+      target:
+        entity_id: '{{ aircons }}'
+      data:
+        temperature: '{{ aircon_temperature | int }}'
+  - if:
+    - condition: template
+      value_template: "{{ sonos is defined and sonos != ''\n   and playlist is defined
+        and playlist != '' }}\n"
+    then:
+    - action: media_player.play_media
+      target:
+        entity_id: '{{ sonos }}'
+      data:
+        media_content_id: '{{ playlist }}'
+        media_content_type: playlist
+area_lights_fans_aircon_heaters_off:
+  alias: Area Lights Fans Aircon Heaters Off
+  description: 'Turn off lights, lighting-labelled switches, fans, air conditioners,
+    heater switches and labelled helpers in one or more areas.
+
+    '
+  mode: parallel
+  max: 20
+  fields:
+    areas:
+      name: Areas
+      description: List of Home Assistant area IDs
+      required: true
+      selector:
+        area:
+          multiple: true
+  sequence:
+  - variables:
+      area_entities_list: "{{\n  areas\n  | map('area_entities')\n  | sum(start=[])\n
+        \ | unique\n  | list\n}}\n"
+      lights: "{{\n  area_entities_list\n  | select('match', '^light\\.')\n  | list\n}}\n"
+      lighting_switches: "{{\n  label_entities('Lighting')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^switch\\.')\n  | list\n}}\n"
+      scene_switches: "{{\n  label_entities('SceneSwitch')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^switch\\.')\n  | list\n}}\n"
+      fan_power_switches: "{{\n  label_entities('FanSwitch')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^switch\\.')\n  | list\n}}\n"
+      fans: "{{\n  area_entities_list\n  | select('match', '^fan\\.')         \n  |
+        list\n}}\n"
+      aircons: "{{\n  area_entities_list\n  | select('match', '^climate\\.')\n  |
+        list\n}}\n"
+      heaters: "{{\n  area_entities_list\n  | select('match', '^switch\\..*heater_switch')\n
+        \ | list\n}}\n"
+      media: "{{\n  area_entities_list\n  | select('match', '^media_player\\.')\n
+        \ | list\n}}\n"
+      helper_numbers: "{{\n  label_entities('ResetOnAreaOff')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^input_number\\.')\n  | list\n}}\n"
+      helper_booleans: "{{\n  label_entities('ResetOnAreaOff')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^input_boolean\\.')\n  | list\n}}\n"
+      helper_selects: "{{\n  label_entities('ResetOnAreaOff')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^input_select\\.')\n  | list\n}}\n"
+  - parallel:
+    - if:
+      - condition: template
+        value_template: '{{ lights | count > 0 }}'
+      then:
+      - action: light.turn_off
+        target:
+          entity_id: '{{ lights }}'
+    - if:
+      - condition: template
+        value_template: '{{ lighting_switches | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ lighting_switches }}'
+    - if:
+      - condition: template
+        value_template: '{{ scene_switches | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ scene_switches }}'
+    - if:
+      - condition: template
+        value_template: '{{ fan_power_switches | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ fan_power_switches }}'
+    - if:
+      - condition: template
+        value_template: '{{ fans | count > 0 }}'
+      then:
+      - action: fan.turn_off
+        target:
+          entity_id: '{{ fans }}'
+    - if:
+      - condition: template
+        value_template: '{{ aircons | count > 0 }}'
+      then:
+      - action: climate.set_hvac_mode
+        target:
+          entity_id: '{{ aircons }}'
+        data:
+          hvac_mode: 'off'
+    - if:
+      - condition: template
+        value_template: '{{ heaters | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ heaters }}'
+    - if:
+      - condition: template
+        value_template: '{{ media | count > 0 }}'
+      then:
+      - continue_on_error: true
+        action: media_player.media_pause
+        target:
+          entity_id: '{{ media }}'
+  - if:
+    - condition: template
+      value_template: '{{ helper_numbers | count > 0 }}'
+    then:
+    - repeat:
+        for_each: '{{ helper_numbers }}'
+        sequence:
+        - action: input_number.set_value
+          target:
+            entity_id: '{{ repeat.item }}'
+          data:
+            value: 0
+  - if:
+    - condition: template
+      value_template: '{{ helper_booleans | count > 0 }}'
+    then:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: '{{ helper_booleans }}'
+set_non_decoupled_fan_speed:
+  alias: Set Non-Decoupled Fan Speed
+  description: 'Reusable script for controlling a smart fan powered through a non-decoupled
+    relay.
+
+    Speed 0 turns off the relay while preserving the remembered speed. Speeds 1–3
+    update the helper, restore relay power if needed, wait for the fan to reconnect,
+    and set the requested percentage.
+
+    '
+  mode: restart
+  fields:
+    fan_entity:
+      name: Fan Entity
+      required: true
+      selector:
+        entity:
+          domain: fan
+    power_switch:
+      name: Power Switch
+      description: Relay supplying power to the fan.
+      required: true
+      selector:
+        entity:
+          domain: switch
+    speed_helper:
+      name: Speed Helper
+      description: Input number storing the remembered speed.
+      required: true
+      selector:
+        entity:
+          domain: input_number
+    speed:
+      name: Speed
+      description: Dashboard speed level from 0 to 3.
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 3
+          step: 1
+    percentage:
+      name: Percentage
+      description: Fan percentage corresponding to the selected speed.
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+  sequence:
+  - variables:
+      requested_speed: '{{ speed | int(0) }}'
+      requested_percentage: '{{ percentage | int(0) }}'
+      relay_was_off: '{{ is_state(power_switch, ''off'') }}'
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ requested_percentage == 0 }}'
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ power_switch }}'
+    default:
+    - action: input_number.set_value
+      target:
+        entity_id: '{{ speed_helper }}'
+      data:
+        value: '{{ requested_speed }}'
+    - if:
+      - condition: template
+        value_template: '{{ relay_was_off }}'
+      then:
+      - action: switch.turn_on
+        target:
+          entity_id: '{{ power_switch }}'
+      - wait_template: "{{ states(fan_entity) not in\n   ['unavailable', 'unknown',
+          'none'] }}\n"
+        timeout: 00:00:15
+        continue_on_timeout: false
+      - delay:
+          milliseconds: 300
+      - action: fan.turn_on
+        target:
+          entity_id: '{{ fan_entity }}'
+      - delay:
+          milliseconds: 200
+    - if:
+      - condition: template
+        value_template: '{{ is_state(fan_entity, ''off'') }}'
+      then:
+      - action: fan.turn_on
+        target:
+          entity_id: '{{ fan_entity }}'
+    - action: fan.set_percentage
+      target:
+        entity_id: '{{ fan_entity }}'
+      data:
+        percentage: '{{ requested_percentage }}'
+toggle_non_decoupled_fan_light:
+  alias: Toggle non-decoupled fan light
+  description: 'Toggles a fan light while managing its non-decoupled power relay without
+    changing the speed of a running fan.
+
+    '
+  mode: queued
+  max: 10
+  fields:
+    fan_entity:
+      name: Fan
+      required: true
+      selector:
+        entity:
+          domain: fan
+    fan_light:
+      name: Fan light
+      required: true
+      selector:
+        entity:
+          domain: light
+    power_switch:
+      name: Fan power switch
+      required: true
+      selector:
+        entity:
+          domain: switch
+  sequence:
+  - variables:
+      light_was_on: "{{ is_state(power_switch, 'on')\n   and is_state(fan_light, 'on')
+        }}\n"
+  - if:
+    - condition: template
+      value_template: '{{ not light_was_on }}'
+    then:
+    - if:
+      - condition: template
+        value_template: '{{ is_state(power_switch, ''off'') }}'
+      then:
+      - action: switch.turn_on
+        target:
+          entity_id: '{{ power_switch }}'
+      - wait_template: "{{ states(fan_entity) not in ['unknown', 'unavailable']\n
+          \  and states(fan_light) not in ['unknown', 'unavailable'] }}\n"
+        timeout: 00:00:05
+        continue_on_timeout: true
+      - action: fan.turn_off
+        target:
+          entity_id: '{{ fan_entity }}'
+      - delay:
+          milliseconds: 300
+    - action: light.turn_on
+      target:
+        entity_id: '{{ fan_light }}'
+    else:
+    - action: light.turn_off
+      target:
+        entity_id: '{{ fan_light }}'
+    - delay:
+        milliseconds: 500
+    - if:
+      - condition: template
+        value_template: "{{ not is_state(fan_entity, 'on')\n   or state_attr(fan_entity,
+          'percentage') | int(0) == 0 }}\n"
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ power_switch }}'
+areas_all_off_2:
+  sequence:
+  - variables:
+      area_entities_list: "{{\n  areas\n  | map('area_entities')\n  | sum(start=[])\n
+        \ | unique\n  | list\n}}\n"
+      lights: "{{\n  area_entities_list\n  | select('match', '^light\\.')\n  | list\n}}\n"
+      lighting_switches: "{{\n  label_entities('Lighting')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^switch\\.')\n  | list\n}}\n"
+      sockets: "{{\n  label_entities('Socket')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^switch\\.')\n  | list\n}}\n"
+      scene_switches: "{{\n  label_entities('SceneSwitch')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^switch\\.')\n  | list\n}}\n"
+      fan_power_switches: "{{\n  label_entities('FanSwitch')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^switch\\.')\n  | list\n}}\n"
+      fans: "{{\n  area_entities_list\n  | select('match', '^fan\\.')\n  | list\n}}\n"
+      aircons: "{{\n  area_entities_list\n  | select('match', '^climate\\.')\n  |
+        list\n}}\n"
+      ir_remotes: "{{\n  label_entities('AirconIR')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^remote\\.')\n  | list\n}}\n"
+      heaters: "{{\n  area_entities_list\n  | select('match', '^switch\\..*heater_switch')\n
+        \ | list\n}}\n"
+      media: "{{\n  area_entities_list\n  | select('match', '^media_player\\.')\n
+        \ | list\n}}\n"
+      helper_numbers: "{{\n  label_entities('ResetOnAreaOff')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^input_number\\.')\n  | list\n}}\n"
+      helper_booleans: "{{\n  label_entities('ResetOnAreaOff')\n  | select('in', area_entities_list)\n
+        \ | select('match', '^input_boolean\\.')\n  | list\n}}\n"
+  - parallel:
+    - if:
+      - condition: template
+        value_template: '{{ lights | count > 0 }}'
+      then:
+      - action: light.turn_off
+        target:
+          entity_id: '{{ lights }}'
+    - if:
+      - condition: template
+        value_template: '{{ lighting_switches | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ lighting_switches }}'
+    - if:
+      - condition: template
+        value_template: '{{ sockets | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ sockets }}'
+    - if:
+      - condition: template
+        value_template: '{{ scene_switches | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ scene_switches }}'
+    - if:
+      - condition: template
+        value_template: '{{ fan_power_switches | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ fan_power_switches }}'
+    - if:
+      - condition: template
+        value_template: '{{ fans | count > 0 }}'
+      then:
+      - action: fan.turn_off
+        target:
+          entity_id: '{{ fans }}'
+    - if:
+      - condition: template
+        value_template: '{{ ir_remotes | count > 0 }}'
+      then:
+      - repeat:
+          for_each: '{{ ir_remotes }}'
+          sequence:
+          - continue_on_error: true
+            action: remote.send_command
+            target:
+              entity_id: '{{ repeat.item }}'
+            data:
+              device: aircon
+              command: false
+    - if:
+      - condition: template
+        value_template: '{{ aircons | count > 0 }}'
+      then:
+      - action: climate.set_hvac_mode
+        target:
+          entity_id: '{{ aircons }}'
+        data:
+          hvac_mode: 'off'
+    - if:
+      - condition: template
+        value_template: '{{ heaters | count > 0 }}'
+      then:
+      - action: switch.turn_off
+        target:
+          entity_id: '{{ heaters }}'
+    - if:
+      - condition: template
+        value_template: '{{ media | count > 0 }}'
+      then:
+      - continue_on_error: true
+        action: media_player.media_pause
+        target:
+          entity_id: '{{ media }}'
+  - if:
+    - condition: template
+      value_template: '{{ helper_numbers | count > 0 }}'
+    then:
+    - repeat:
+        for_each: '{{ helper_numbers }}'
+        sequence:
+        - action: input_number.set_value
+          target:
+            entity_id: '{{ repeat.item }}'
+          data:
+            value: 0
+  - if:
+    - condition: template
+      value_template: '{{ helper_booleans | count > 0 }}'
+    then:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: '{{ helper_booleans }}'
+  alias: Areas All Off
+  description: 'Turn off lights, lighting-labelled switches, socket-labelled sockets,
+    fans, air conditioners, heater switches and media players in one or more areas.
+
+    Also sends the learned IR command "aircon / off" through any AirconIR-labelled
+    remote found in the selected areas.
+
+    Resets helpers labelled ResetOnAreaOff.
+
+    '
+  mode: parallel
+  max: 20
+  fields:
+    areas:
+      name: Areas
+      description: List of Home Assistant area IDs
+      required: true
+      selector:
+        area:
+          multiple: true
+paw_living_room_aircon_pair_adjust:
+  alias: PAW - Living Room Aircon Pair Adjust
+  description: 'Zemismart whole-room aircon control. Moves through 5 cooling stages.
+    If both aircons are off, either colder or warmer starts both at 21C fan 4.
+
+    '
+  mode: restart
+  fields:
+    direction:
+      name: Direction
+      required: true
+      selector:
+        select:
+          options:
+          - colder
+          - warmer
+  sequence:
+  - variables:
+      left_on: '{{ is_state(''input_boolean.living_aircon_left_power'', ''on'') }}'
+      right_on: '{{ is_state(''input_boolean.living_aircon_right_power'', ''on'')
+        }}'
+      left_temp: '{{ states(''input_number.living_aircon_left_target_temp'') | int(21)
+        }}'
+      right_temp: '{{ states(''input_number.living_aircon_right_target_temp'') | int(21)
+        }}'
+  - variables:
+      current_stage: "{% if not left_on and not right_on %}\n  0\n{% elif left_on
+        and right_on and left_temp <= 18 and right_temp <= 18 %}\n  1\n{% elif left_on
+        and right_on %}\n  2\n{% elif left_on and not right_on and left_temp <= 21
+        %}\n  3\n{% elif left_on and not right_on and left_temp <= 24 %}\n  4\n{%
+        elif left_on and not right_on %}\n  5\n{% else %}\n  0\n{% endif %}\n"
+  - variables:
+      new_stage: "{% if current_stage | int == 0 %}\n  2\n{% elif direction == 'colder'
+        %}\n  {{ [current_stage | int - 1, 1] | max }}\n{% else %}\n  {{ [current_stage
+        | int + 1, 5] | min }}\n{% endif %}\n"
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ new_stage | int == 1 }}'
+      sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.living_room_living_room_universal_remote
+        data:
+          device: aircon
+          command: 18_fan5
+      - action: input_boolean.turn_on
+        target:
+          entity_id:
+          - input_boolean.living_aircon_left_power
+          - input_boolean.living_aircon_right_power
+      - action: input_number.set_value
+        target:
+          entity_id:
+          - input_number.living_aircon_left_target_temp
+          - input_number.living_aircon_right_target_temp
+        data:
+          value: 18
+    - conditions:
+      - condition: template
+        value_template: '{{ new_stage | int == 2 }}'
+      sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.living_room_living_room_universal_remote
+        data:
+          device: aircon
+          command: 21_fan4
+      - action: input_boolean.turn_on
+        target:
+          entity_id:
+          - input_boolean.living_aircon_left_power
+          - input_boolean.living_aircon_right_power
+      - action: input_number.set_value
+        target:
+          entity_id:
+          - input_number.living_aircon_left_target_temp
+          - input_number.living_aircon_right_target_temp
+        data:
+          value: 21
+    - conditions:
+      - condition: template
+        value_template: '{{ new_stage | int == 3 }}'
+      sequence:
+      - action: climate.turn_off
+        target:
+          entity_id: climate.living_right
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.living_left
+        data:
+          temperature: 21
+      - action: climate.set_fan_mode
+        target:
+          entity_id: climate.living_left
+        data:
+          fan_mode: '4'
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.living_aircon_left_power
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.living_aircon_right_power
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.living_aircon_left_target_temp
+        data:
+          value: 21
+    - conditions:
+      - condition: template
+        value_template: '{{ new_stage | int == 4 }}'
+      sequence:
+      - action: climate.turn_off
+        target:
+          entity_id: climate.living_right
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.living_left
+        data:
+          temperature: 24
+      - action: climate.set_fan_mode
+        target:
+          entity_id: climate.living_left
+        data:
+          fan_mode: '2'
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.living_aircon_left_power
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.living_aircon_right_power
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.living_aircon_left_target_temp
+        data:
+          value: 24
+    - conditions:
+      - condition: template
+        value_template: '{{ new_stage | int == 5 }}'
+      sequence:
+      - action: climate.turn_off
+        target:
+          entity_id: climate.living_right
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.living_left
+        data:
+          temperature: 26
+      - action: climate.set_fan_mode
+        target:
+          entity_id: climate.living_left
+        data:
+          fan_mode: '1'
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.living_aircon_left_power
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.living_aircon_right_power
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.living_aircon_left_target_temp
+        data:
+          value: 26
+abc:
+  sequence:
+  - action: climate.set_hvac_mode
+    metadata: {}
+    target:
+      device_id: cd9ba8f8c54e98f04a183a16ee83fc88
+    data: {}
+  alias: abc
+  description: ''
+'1790763781221':
+  sequence:
+  - action: climate.set_hvac_mode
+    metadata: {}
+    target:
+      device_id: cd9ba8f8c54e98f04a183a16ee83fc88
+    data: {}
+  alias: abc
+  description: ''
+'1790763782061':
+  sequence:
+  - action: climate.set_hvac_mode
+    metadata: {}
+    target:
+      device_id: cd9ba8f8c54e98f04a183a16ee83fc88
+    data: {}
+  alias: abc
+  description: ''
+'1790763782783':
+  sequence:
+  - action: climate.set_hvac_mode
+    metadata: {}
+    target:
+      device_id: cd9ba8f8c54e98f04a183a16ee83fc88
+    data: {}
+  alias: abc
+  description: ''
+'1790763783163':
+  sequence:
+  - action: climate.set_hvac_mode
+    metadata: {}
+    target:
+      device_id: cd9ba8f8c54e98f04a183a16ee83fc88
+    data: {}
+  alias: abc
+  description: ''
+'1790763783372':
+  sequence:
+  - action: climate.set_hvac_mode
+    metadata: {}
+    target:
+      device_id: cd9ba8f8c54e98f04a183a16ee83fc88
+    data: {}
+  alias: abc
+  description: ''
+aircon_temp_step_with_fan:
+  alias: Aircon temp step (with fan)
+  mode: queued
+  fields:
+    climate_entity:
+      description: Climate entity
+    temp_helper:
+      description: input_number target temp helper
+    direction:
+      description: '"down" or "up"'
+  sequence:
+  - action: script.aircon_temp_{{ direction }}
+    data:
+      climate_entity: '{{ climate_entity }}'
+      temp_helper: '{{ temp_helper }}'
+  - variables:
+      t: '{{ states(temp_helper) | float(24) }}'
+      modes: '{{ state_attr(climate_entity, ''fan_modes'') or [] }}'
+      want: '{% if t <= 18 %}5{% elif t <= 20 %}4{% elif t <= 22 %}3{% elif t <= 24
+        %}2{% else %}1{% endif %}
+
+        '
+  - if:
+    - condition: template
+      value_template: '{{ want in modes }}'
+    then:
+    - action: climate.set_fan_mode
+      target:
+        entity_id: '{{ climate_entity }}'
+      data:
+        fan_mode: '{{ want }}'
+'1796394126338':
+  alias: Aircon temp step (with fan)
+  mode: queued
+  fields:
+    climate_entity:
+      description: Climate entity
+    temp_helper:
+      description: input_number target temp helper
+    direction:
+      description: '"down" or "up"'
+  sequence:
+  - action: script.aircon_temp_{{ direction }}
+    data:
+      climate_entity: '{{ climate_entity }}'
+      temp_helper: '{{ temp_helper }}'
+  - variables:
+      t: '{{ states(temp_helper) | float(24) }}'
+      modes: '{{ state_attr(climate_entity, ''fan_modes'') or [] }}'
+      want: '{% if t <= 18 %}5{% elif t <= 20 %}4{% elif t <= 22 %}3{% elif t <= 24
+        %}2{% else %}1{% endif %}
+
+        '
+  - if:
+    - condition: template
+      value_template: '{{ want in modes }}'
+    then:
+    - action: climate.set_fan_mode
+      target:
+        entity_id: '{{ climate_entity }}'
+      data:
+        fan_mode: '{{ want }}'
+  description: ''

@@ -1,0 +1,101 @@
+blueprint:
+  name: Non-Decoupled Fan Switch - Preserve Last Speed
+  description: >
+    Synchronises a non-decoupled wall switch with a remembered fan-speed
+    helper.
+
+    The physical switch directly controls power to the smart fan.
+
+    When the relay is switched on or off:
+    - No fan command is sent.
+    - The speed helper remains unchanged.
+    - The fan resumes using its own built-in power-on memory.
+
+  domain: automation
+
+  input:
+    switch_device:
+      name: Switch Device
+      selector:
+        device:
+          integration: mqtt
+
+    button_position:
+      name: Button Position
+      default: center
+      selector:
+        select:
+          options:
+            - left
+            - center
+            - right
+            - top
+            - bottom
+
+    power_switch:
+      name: Fan Power Switch
+      description: >
+        The non-decoupled relay supplying power to the smart fan.
+      selector:
+        entity:
+          domain: switch
+
+    speed_helper:
+      name: Speed Helper
+      description: >
+        Input number storing the last speed selected from the dashboards.
+        The helper is not changed when the physical switch is pressed.
+      selector:
+        entity:
+          domain: input_number
+
+mode: restart
+
+variables:
+  power_switch: !input power_switch
+  speed_helper: !input speed_helper
+
+  button_position: !input button_position
+  single_trigger_id: "single_{{ button_position }}"
+
+trigger:
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_left
+    id: single_left
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_center
+    id: single_center
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_right
+    id: single_right
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_top
+    id: single_top
+
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: single_bottom
+    id: single_bottom
+
+condition:
+  - condition: template
+    value_template: "{{ trigger.id == single_trigger_id }}"
+
+action: []

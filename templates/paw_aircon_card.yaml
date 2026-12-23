@@ -1,0 +1,294 @@
+paw_aircon_card:
+  variables:
+    - entity
+    - name
+    - temp_helper
+    - power_helper
+  card:
+    type: custom:button-card
+    entity: '[[entity]]'
+    show_icon: false
+    show_name: false
+    show_state: false
+    tap_action:
+      action: none
+    styles:
+      card:
+        - padding: 22px 24px 26px 24px
+        - border-radius: 18px
+        - background: var(--ha-card-background)
+        - box-shadow: none
+        - --paw-active-color: '#5AC8FA'
+      grid:
+        - grid-template-areas: '"header" "on_off" "temp_control"'
+        - grid-template-columns: 1fr
+        - grid-template-rows: auto auto auto
+        - row-gap: 26px
+      custom_fields:
+        header:
+          - align-self: start
+        buttons:
+          - align-self: start
+    custom_fields:
+      header:
+        card:
+          type: custom:button-card
+          entity: '[[entity]]'
+          name: '[[name]]'
+          icon: mdi:air-conditioner
+          show_label: true
+          label: |
+            [[[
+              if (entity.state === "off")
+                return "Off" + ` · ${entity.attributes.temperature ?? "-"}°`;
+
+              return "On" + ` · ${entity.attributes.temperature ?? "-"}°`;
+            ]]]
+          tap_action:
+            action: none
+          styles:
+            card:
+              - background: transparent
+              - box-shadow: none
+              - border: none
+              - padding: 0
+            grid:
+              - grid-template-areas: '"i n" "i l"'
+              - grid-template-columns: 80px 1fr
+              - grid-template-rows: 38px 28px
+            img_cell:
+              - width: 68px
+              - height: 68px
+              - border-radius: 50%
+              - background: rgba(255,255,255,.12)
+              - justify-self: start
+            icon:
+              - width: 38px
+              - color: |
+                  [[[
+                    const p = states['[[power_helper]]'];
+                    return p && p.state === "on"
+                      ? "var(--paw-active-color)"
+                      : "rgba(255,255,255,.35)";
+                  ]]]
+            name:
+              - justify-self: start
+              - font-size: 28px
+              - font-weight: 700
+              - margin: 10px
+            label:
+              - justify-self: start
+              - font-size: 22px
+              - color: var(--secondary-text-color)
+              - margin: 10px
+      on_off:
+        card:
+          type: grid
+          columns: 2
+          square: false
+          card_mod:
+            style: |
+              #root {
+                gap: 16px !important;
+              }
+          cards:
+            - type: custom:button-card
+              entity: '[[entity]]'
+              icon: mdi:power
+              name: 'On'
+              tap_action:
+                action: call-service
+                service: script.aircon_turn_on_fast
+                data:
+                  climate_entity: '[[entity]]'
+                  power_helper: '[[power_helper]]'
+                  temp_helper: '[[temp_helper]]'
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.16)
+                  - border: none
+                icon:
+                  - width: 34px
+                  - color: white
+                name:
+                  - color: white
+                  - font-size: 18px
+                  - font-weight: 600
+              state:
+                - operator: template
+                  value: |
+                    [[[
+                      const p = states['[[power_helper]]'];
+                      return p && p.state === "on";
+                    ]]]
+                  styles:
+                    card:
+                      - background: var(--paw-active-color)
+            - type: custom:button-card
+              entity: '[[entity]]'
+              icon: mdi:snowflake-off
+              name: 'Off'
+              tap_action:
+                action: call-service
+                service: script.aircon_turn_off_fast
+                data:
+                  climate_entity: '[[entity]]'
+                  power_helper: '[[power_helper]]'
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.16)
+                  - border: none
+                icon:
+                  - width: 34px
+                  - color: white
+                name:
+                  - color: white
+                  - font-size: 18px
+                  - font-weight: 600
+              state:
+                - operator: template
+                  value: |
+                    [[[
+                      const p = states['[[power_helper]]'];
+                      return !p || p.state === "off";
+                    ]]]
+                  styles:
+                    card:
+                      - background: rgba(190,190,190,.85)
+      temp_control:
+        card:
+          type: grid
+          columns: 3
+          square: false
+          card_mod:
+            style: |
+              #root {
+                gap: 16px !important;
+              }
+          cards:
+            - type: custom:button-card
+              entity: '[[entity]]'
+              icon: mdi:minus
+              show_name: false
+              show_icon: true
+              tap_action:
+                action: call-service
+                service: script.aircon_temp_down
+                data:
+                  climate_entity: '[[entity]]'
+                  temp_helper: '[[temp_helper]]'
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.16)
+                  - border: none
+                icon:
+                  - width: 34px
+                  - color: white
+              state:
+                - operator: template
+                  value: |
+                    [[[
+                      const p = states['[[power_helper]]'];
+                      return !p || p.state === "off";
+                    ]]]
+                  styles:
+                    card:
+                      - background: rgba(190,190,190,.85)
+                      - border: none
+                    icon:
+                      - color: white
+                      - opacity: 0.35
+                - operator: template
+                  value: |
+                    [[[
+                      const h = states['[[temp_helper]]'];
+                      if (!h) return true;
+                      return Number(h.state) <= 18;
+                    ]]]
+                  styles:
+                    card:
+                      - background: rgba(190,190,190,.85)
+                    icon:
+                      - color: white
+                      - opacity: 0.45
+            - type: custom:button-card
+              entity: '[[temp_helper]]'
+              show_icon: false
+              show_name: true
+              show_state: false
+              name: |
+                [[[
+                  return `${states['[[temp_helper]]'].state}°`;
+                ]]]
+              tap_action:
+                action: none
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.10)
+                  - border: none
+                name:
+                  - color: white
+                  - font-size: 26px
+                  - font-weight: 700
+            - type: custom:button-card
+              entity: '[[entity]]'
+              icon: mdi:plus
+              show_name: false
+              show_icon: true
+              tap_action:
+                action: call-service
+                service: script.aircon_temp_up
+                data:
+                  climate_entity: '[[entity]]'
+                  temp_helper: '[[temp_helper]]'
+              styles:
+                card:
+                  - height: 72px
+                  - border-radius: 12px
+                  - background: rgba(255,255,255,.16)
+                icon:
+                  - width: 34px
+                  - color: white
+              state:
+                - operator: template
+                  value: |
+                    [[[
+                      const p = states['[[power_helper]]'];
+                      return !p || p.state === "off";
+                    ]]]
+                  styles:
+                    card:
+                      - background: rgba(190,190,190,.85)
+                    icon:
+                      - color: white
+                      - opacity: 0.35
+                - operator: template
+                  value: |
+                    [[[
+                      const h = states['[[temp_helper]]'];
+                      if (!h) return true;
+                      return Number(h.state) >= 27;
+                    ]]]
+                  styles:
+                    card:
+                      - background: rgba(190,190,190,.85)
+                    icon:
+                      - color: white
+                      - opacity: 0.45
+    card_mod:
+      style: |
+        ha-card {
+          padding: 10px 24px 24px 24px;
+          border-radius: 18px;
+          background: var(--ha-card-background);
+          border: 1px solid rgba(255,255,255,.40);
+          --paw-active-color: #5AC8FA;
+        }

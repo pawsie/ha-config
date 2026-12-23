@@ -1,0 +1,11 @@
+notify_paw_phone_with_doorbell_snapshot:
+  sequence:
+  - action: notify.mobile_app_paw_phone_14
+    metadata: {}
+    data:
+      message: Someone pressed the gate doorbell
+      title: Gate doorbell
+      data:
+        image: /media/local/gate_outdoor_station/snapshot.jpg
+  alias: Notify paw phone with doorbell snapshot
+  description: ''

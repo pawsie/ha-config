@@ -1,0 +1,93 @@
+paw_aircon_adjust_level:
+  alias: PAW - Aircon Adjust Level
+  description: >
+    Adjust a 3-level aircon helper colder or warmer.
+    If the aircon is off, turn it on immediately using the Medium IR preset.
+
+  mode: restart
+
+  fields:
+    climate_entity:
+      name: Aircon
+      required: true
+      selector:
+        entity:
+          domain: climate
+
+    level_helper:
+      name: Level Helper
+      required: true
+      selector:
+        entity:
+          domain: input_number
+
+    direction:
+      name: Direction
+      required: true
+      selector:
+        select:
+          options:
+            - colder
+            - warmer
+
+    remote_entity:
+      name: IR Remote
+      required: true
+      selector:
+        entity:
+          domain: remote
+
+    remote_device:
+      name: Learned IR Device Name
+      required: true
+      selector:
+        text:
+
+    command_medium:
+      name: Medium IR Command
+      default: medium
+      selector:
+        text:
+
+  sequence:
+    - variables:
+        current_level: "{{ states(level_helper) | int(2) }}"
+        aircon_off: "{{ is_state(climate_entity, 'off') }}"
+
+    - choose:
+
+        # AC OFF:
+        # Either colder or warmer -> Level 2 + send Medium IR
+        - conditions:
+            - condition: template
+              value_template: "{{ aircon_off }}"
+          sequence:
+            - action: input_number.set_value
+              target:
+                entity_id: "{{ level_helper }}"
+              data:
+                value: 2
+
+            - action: remote.send_command
+              target:
+                entity_id: "{{ remote_entity }}"
+              data:
+                device: "{{ remote_device }}"
+                command: "{{ command_medium }}"
+
+      # AC ON:
+      # Change helper immediately.
+      default:
+        - variables:
+            new_level: >
+              {% if direction == 'colder' %}
+                {{ [current_level - 1, 1] | max }}
+              {% else %}
+                {{ [current_level + 1, 3] | min }}
+              {% endif %}
+
+        - action: input_number.set_value
+          target:
+            entity_id: "{{ level_helper }}"
+          data:
+            value: "{{ new_level }}"

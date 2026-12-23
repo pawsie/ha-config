@@ -1,0 +1,115 @@
+toggle_non_decoupled_fan:
+  alias: Toggle Non-Decoupled Fan
+  description: >
+    Toggle a smart fan that is powered through a non-decoupled relay.
+    When turning on, restore the remembered speed.
+  mode: parallel
+  max: 10
+  fields:
+    fan_entity:
+      name: Fan Entity
+      required: true
+      selector:
+        entity:
+          domain: fan
+
+    power_switch:
+      name: Power Switch
+      required: true
+      selector:
+        entity:
+          domain: switch
+
+    speed_helper:
+      name: Speed Helper
+      description: Input number storing the remembered speed level.
+      required: true
+      selector:
+        entity:
+          domain: input_number
+
+    low_percentage:
+      name: Low Percentage
+      default: 40
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+
+    medium_percentage:
+      name: Medium Percentage
+      default: 70
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+
+    high_percentage:
+      name: High Percentage
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+
+    default_speed:
+      name: Default Speed
+      description: Speed level to use if there is no remembered speed.
+      default: 2
+      selector:
+        number:
+          min: 1
+          max: 3
+          step: 1
+
+  sequence:
+    - variables:
+        remembered_speed: >
+          {% set s = states(speed_helper) | int(0) %}
+          {% if s in [1, 2, 3] %}
+            {{ s }}
+          {% else %}
+            {{ default_speed | int }}
+          {% endif %}
+
+        remembered_percentage: >
+          {% set s = states(speed_helper) | int(0) %}
+          {% if s == 1 %}
+            {{ low_percentage | int }}
+          {% elif s == 2 %}
+            {{ medium_percentage | int }}
+          {% elif s == 3 %}
+            {{ high_percentage | int }}
+          {% else %}
+            {% set d = default_speed | int %}
+            {% if d == 1 %}
+              {{ low_percentage | int }}
+            {% elif d == 3 %}
+              {{ high_percentage | int }}
+            {% else %}
+              {{ medium_percentage | int }}
+            {% endif %}
+          {% endif %}
+
+    - choose:
+        # Relay ON -> switch fan OFF
+        - conditions:
+            - condition: template
+              value_template: "{{ is_state(power_switch, 'on') }}"
+          sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: "{{ power_switch }}"
+
+      # Relay OFF -> restore previous speed
+      default:
+        - action: script.set_non_decoupled_fan_speed
+          data:
+            fan_entity: "{{ fan_entity }}"
+            power_switch: "{{ power_switch }}"
+            speed_helper: "{{ speed_helper }}"
+            speed: "{{ remembered_speed | int }}"
+            percentage: "{{ remembered_percentage | int }}"

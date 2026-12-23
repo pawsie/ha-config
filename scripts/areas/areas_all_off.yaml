@@ -1,0 +1,268 @@
+
+areas_all_off:
+  alias: Areas All Off
+  description: >
+    Turn off lights, lighting-labelled switches, socket-labelled sockets,
+    fans, air conditioners, heater switches and media players in one or
+    more areas.
+
+    Also sends the learned IR command "aircon / off" through any
+    AirconIR-labelled remote found in the selected areas.
+
+    Resets helpers labelled ResetOnAreaOff, including dropdown helpers
+    with an Off option.
+
+  mode: parallel
+  max: 20
+
+  fields:
+    areas:
+      name: Areas
+      description: List of Home Assistant area IDs
+      required: true
+      selector:
+        area:
+          multiple: true
+
+  sequence:
+    - variables:
+        area_entities_list: |
+          {{
+            areas
+            | map('area_entities')
+            | sum(start=[])
+            | unique
+            | list
+          }}
+
+        lights: |
+          {{
+            area_entities_list
+            | select('match', '^light\.')
+            | list
+          }}
+
+        lighting_switches: |
+          {{
+            label_entities('Lighting')
+            | select('in', area_entities_list)
+            | select('match', '^switch\.')
+            | list
+          }}
+
+        sockets: |
+          {{
+            label_entities('Socket')
+            | select('in', area_entities_list)
+            | select('match', '^switch\.')
+            | list
+          }}
+
+        scene_switches: |
+          {{
+            label_entities('SceneSwitch')
+            | select('in', area_entities_list)
+            | select('match', '^switch\.')
+            | list
+          }}
+
+        fan_power_switches: |
+          {{
+            label_entities('FanSwitch')
+            | select('in', area_entities_list)
+            | select('match', '^switch\.')
+            | list
+          }}
+
+        fans: |
+          {{
+            area_entities_list
+            | select('match', '^fan\.')
+            | list
+          }}
+
+        aircons: |
+          {{
+            area_entities_list
+            | select('match', '^climate\.')
+            | list
+          }}
+
+        ir_remotes: |
+          {{
+            label_entities('AirconIR')
+            | select('in', area_entities_list)
+            | select('match', '^remote\.')
+            | list
+          }}
+
+        heaters: |
+          {{
+            area_entities_list
+            | select('match', '^switch\..*heater_switch')
+            | list
+          }}
+
+        media: |
+          {{
+            area_entities_list
+            | select('match', '^media_player\.')
+            | list
+          }}
+
+        helper_numbers: |
+          {{
+            label_entities('ResetOnAreaOff')
+            | select('in', area_entities_list)
+            | select('match', '^input_number\.')
+            | list
+          }}
+
+        helper_booleans: |
+          {{
+            label_entities('ResetOnAreaOff')
+            | select('in', area_entities_list)
+            | select('match', '^input_boolean\.')
+            | list
+          }}
+
+        helper_selects: |
+          {{
+            label_entities('ResetOnAreaOff')
+            | select('in', area_entities_list)
+            | select('match', '^input_select\.')
+            | list
+          }}
+
+    - parallel:
+        - if:
+            - condition: template
+              value_template: "{{ lights | count > 0 }}"
+          then:
+            - action: light.turn_off
+              target:
+                entity_id: "{{ lights }}"
+
+        - if:
+            - condition: template
+              value_template: "{{ lighting_switches | count > 0 }}"
+          then:
+            - action: switch.turn_off
+              target:
+                entity_id: "{{ lighting_switches }}"
+
+        - if:
+            - condition: template
+              value_template: "{{ sockets | count > 0 }}"
+          then:
+            - action: switch.turn_off
+              target:
+                entity_id: "{{ sockets }}"
+
+        - if:
+            - condition: template
+              value_template: "{{ scene_switches | count > 0 }}"
+          then:
+            - action: switch.turn_off
+              target:
+                entity_id: "{{ scene_switches }}"
+
+        - if:
+            - condition: template
+              value_template: "{{ fan_power_switches | count > 0 }}"
+          then:
+            - action: switch.turn_off
+              target:
+                entity_id: "{{ fan_power_switches }}"
+
+        - if:
+            - condition: template
+              value_template: "{{ fans | count > 0 }}"
+          then:
+            - action: fan.turn_off
+              target:
+                entity_id: "{{ fans }}"
+
+        - if:
+            - condition: template
+              value_template: "{{ ir_remotes | count > 0 }}"
+          then:
+            - repeat:
+                for_each: "{{ ir_remotes }}"
+                sequence:
+                  - continue_on_error: true
+                    action: remote.send_command
+                    target:
+                      entity_id: "{{ repeat.item }}"
+                    data:
+                      device: aircon
+                      command: false
+
+        - if:
+            - condition: template
+              value_template: "{{ aircons | count > 0 }}"
+          then:
+            - action: climate.set_hvac_mode
+              target:
+                entity_id: "{{ aircons }}"
+              data:
+                hvac_mode: "off"
+
+        - if:
+            - condition: template
+              value_template: "{{ heaters | count > 0 }}"
+          then:
+            - action: switch.turn_off
+              target:
+                entity_id: "{{ heaters }}"
+
+        - if:
+            - condition: template
+              value_template: "{{ media | count > 0 }}"
+          then:
+            - continue_on_error: true
+              action: media_player.media_pause
+              target:
+                entity_id: "{{ media }}"
+
+    - if:
+        - condition: template
+          value_template: "{{ helper_numbers | count > 0 }}"
+      then:
+        - repeat:
+            for_each: "{{ helper_numbers }}"
+            sequence:
+              - action: input_number.set_value
+                target:
+                  entity_id: "{{ repeat.item }}"
+                data:
+                  value: 0
+
+    - if:
+        - condition: template
+          value_template: "{{ helper_booleans | count > 0 }}"
+      then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: "{{ helper_booleans }}"
+
+    - if:
+        - condition: template
+          value_template: "{{ helper_selects | count > 0 }}"
+      then:
+        - repeat:
+            for_each: "{{ helper_selects }}"
+            sequence:
+              - if:
+                  - condition: template
+                    value_template: >
+                      {{
+                        'Off' in
+                        (state_attr(repeat.item, 'options') | default([], true))
+                      }}
+                then:
+                  - action: input_select.select_option
+                    target:
+                      entity_id: "{{ repeat.item }}"
+                    data:
+                      option: "Off"

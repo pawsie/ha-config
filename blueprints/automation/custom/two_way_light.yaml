@@ -1,0 +1,68 @@
+blueprint:
+  name: 2 Way Light Switch Sync
+  description: >
+    Keeps one switch and one light in sync.
+    Switch on turns light on, switch off turns light off.
+    Light on/off also syncs the switch status.
+  domain: automation
+  input:
+    control_switch:
+      name: Control Switch
+      selector:
+        entity:
+          domain: switch
+
+    target_light:
+      name: Target Light
+      selector:
+        entity:
+          domain:
+            - light
+            - switch
+
+mode: restart
+
+variables:
+  control_switch: !input control_switch
+  target_light: !input target_light
+
+trigger:
+  - platform: state
+    entity_id: !input control_switch
+    to:
+      - "on"
+      - "off"
+    id: switch_changed
+
+  - platform: state
+    entity_id: !input target_light
+    to:
+      - "on"
+      - "off"
+    id: light_changed
+
+action:
+  - choose:
+      # Switch changed → sync light
+      - conditions:
+          - condition: trigger
+            id: switch_changed
+          - condition: template
+            value_template: >
+              {{ states(target_light) != trigger.to_state.state }}
+        sequence:
+          - action: "homeassistant.turn_{{ trigger.to_state.state }}"
+            target:
+              entity_id: !input target_light
+
+      # Light changed → sync switch
+      - conditions:
+          - condition: trigger
+            id: light_changed
+          - condition: template
+            value_template: >
+              {{ states(control_switch) != trigger.to_state.state }}
+        sequence:
+          - action: "homeassistant.turn_{{ trigger.to_state.state }}"
+            target:
+              entity_id: !input control_switch

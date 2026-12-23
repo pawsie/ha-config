@@ -1,0 +1,285 @@
+blueprint:
+  name: Aqara W100 Thermostat → Daikin Aircon Controller
+  description: >
+    Controls a Daikin aircon using an Aqara W100 in thermostat mode.
+
+    Controls:
+    - Adjust temperature on W100 → changes Daikin temperature
+    - Adjust fan on W100 → changes Daikin fan speed
+    - Long-press middle button → switches Daikin on or off
+
+    Temperature is restricted to whole degrees from 18°C to 27°C.
+    Values outside this range are corrected and written back to the W100.
+
+    Temperature and fan acknowledgements are sent to the W100 through
+    MQTT to prevent E02 errors.
+
+  domain: automation
+
+  input:
+    w100_climate:
+      name: W100 Climate Entity
+      description: >
+        Select the climate entity belonging to the Aqara W100.
+      selector:
+        entity:
+          filter:
+            - domain: climate
+
+    w100_pmtsd_sensor:
+      name: W100 PMTSD Sensor
+      description: >
+        Select the sensor ending with "PMTSD from W100 data".
+        This detects the long-press middle-button power command.
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+
+    aircon:
+      name: Daikin Aircon
+      description: Select the Daikin climate entity to control.
+      selector:
+        entity:
+          filter:
+            - domain: climate
+
+    mqtt_set_topic:
+      name: W100 MQTT Set Topic
+      description: >
+        The Zigbee2MQTT set topic for the W100.
+
+        Example:
+        zigbee2mqtt/MBR | Climate sensor/set
+      selector:
+        text:
+
+    daikin_auto_fan:
+      name: Daikin Fan Mode for W100 Auto
+      default: Auto
+      selector:
+        text:
+
+    daikin_low_fan:
+      name: Daikin Fan Mode for W100 Low
+      description: >
+        For your Daikin, this can be set to Silence.
+      default: Silence
+      selector:
+        text:
+
+    daikin_medium_fan:
+      name: Daikin Fan Mode for W100 Medium
+      default: "3"
+      selector:
+        text:
+
+    daikin_high_fan:
+      name: Daikin Fan Mode for W100 High
+      default: "5"
+      selector:
+        text:
+
+    acknowledgement_delay:
+      name: W100 Acknowledgement Delay
+      description: >
+        Time to wait before writing the accepted temperature or fan
+        value back to the W100.
+      default: 500
+      selector:
+        number:
+          min: 100
+          max: 3000
+          step: 100
+          unit_of_measurement: ms
+          mode: slider
+
+mode: queued
+max: 10
+
+trigger:
+  # W100 target-temperature adjustment
+  - platform: state
+    entity_id: !input w100_climate
+    attribute: temperature
+    id: temperature
+
+  # W100 fan-mode adjustment
+  - platform: state
+    entity_id: !input w100_climate
+    attribute: fan_mode
+    id: fan
+
+  # Long-press middle-button power command
+  - platform: state
+    entity_id: !input w100_pmtsd_sensor
+    id: power
+
+condition: []
+
+action:
+  - variables:
+      auto_fan: !input daikin_auto_fan
+      low_fan: !input daikin_low_fan
+      medium_fan: !input daikin_medium_fan
+      high_fan: !input daikin_high_fan
+      ack_delay: !input acknowledgement_delay
+
+  - choose:
+      # ============================================================
+      # TEMPERATURE
+      # ============================================================
+      - conditions:
+          - condition: trigger
+            id: temperature
+
+          - condition: template
+            value_template: >
+              {{
+                trigger.to_state is not none
+                and trigger.to_state.attributes.temperature is number
+              }}
+
+        sequence:
+          - variables:
+              requested_temperature: >
+                {{
+                  trigger.to_state.attributes.temperature
+                  | float
+                  | round(0)
+                }}
+
+          - variables:
+              limited_temperature: >
+                {% set requested = requested_temperature | float %}
+                {% if requested < 18 %}
+                  18
+                {% elif requested > 27 %}
+                  27
+                {% else %}
+                  {{ requested | round(0) }}
+                {% endif %}
+
+          # Send only the restricted 18–27°C value to the Daikin
+          - action: climate.set_temperature
+            target:
+              entity_id: !input aircon
+            data:
+              temperature: "{{ limited_temperature | float }}"
+
+          - delay:
+              milliseconds: "{{ ack_delay | int }}"
+
+          # Write the accepted value back to the W100.
+          # This corrects out-of-range and half-degree selections
+          # and prevents E02.
+          - action: mqtt.publish
+            data:
+              topic: !input mqtt_set_topic
+              payload: >
+                {{
+                  {
+                    "occupied_heating_setpoint":
+                      limited_temperature | float
+                  }
+                  | tojson
+                }}
+
+      # ============================================================
+      # FAN SPEED
+      # ============================================================
+      - conditions:
+          - condition: trigger
+            id: fan
+
+          - condition: template
+            value_template: >
+              {{
+                trigger.to_state is not none
+                and trigger.to_state.attributes.fan_mode
+                  in ["auto", "low", "medium", "high"]
+              }}
+
+        sequence:
+          - variables:
+              w100_fan: >
+                {{ trigger.to_state.attributes.fan_mode }}
+
+          - variables:
+              daikin_fan: >
+                {% if w100_fan == "auto" %}
+                  {{ auto_fan }}
+                {% elif w100_fan == "low" %}
+                  {{ low_fan }}
+                {% elif w100_fan == "medium" %}
+                  {{ medium_fan }}
+                {% elif w100_fan == "high" %}
+                  {{ high_fan }}
+                {% endif %}
+
+          - action: climate.set_fan_mode
+            target:
+              entity_id: !input aircon
+            data:
+              fan_mode: "{{ daikin_fan | trim }}"
+
+          - delay:
+              milliseconds: "{{ ack_delay | int }}"
+
+          # Confirm the accepted fan value back to the W100
+          # to prevent E02.
+          - action: mqtt.publish
+            data:
+              topic: !input mqtt_set_topic
+              payload: >
+                {{
+                  {
+                    "fan_mode": w100_fan
+                  }
+                  | tojson
+                }}
+
+      # ============================================================
+      # LONG-PRESS MIDDLE BUTTON: POWER
+      # ============================================================
+      - conditions:
+          - condition: trigger
+            id: power
+
+          - condition: template
+            value_template: >
+              {{
+                trigger.to_state is not none
+                and trigger.to_state.state
+                  not in ["unknown", "unavailable", "none", ""]
+                and (
+                  "_PW0" in trigger.to_state.state
+                  or "_PW1" in trigger.to_state.state
+                )
+              }}
+
+        sequence:
+          - choose:
+              # PW0 means ON / COOL
+              - conditions:
+                  - condition: template
+                    value_template: >
+                      {{ "_PW0" in trigger.to_state.state }}
+                sequence:
+                  - action: climate.set_hvac_mode
+                    target:
+                      entity_id: !input aircon
+                    data:
+                      hvac_mode: cool
+
+              # PW1 means OFF
+              - conditions:
+                  - condition: template
+                    value_template: >
+                      {{ "_PW1" in trigger.to_state.state }}
+                sequence:
+                  - action: climate.set_hvac_mode
+                    target:
+                      entity_id: !input aircon
+                    data:
+                      hvac_mode: "off"

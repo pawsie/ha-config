@@ -1,0 +1,51 @@
+blueprint:
+  name: Aqara Switch - Toggle Light
+  description: Use an MQTT Aqara switch action to toggle a selected light.
+  domain: automation
+
+  input:
+    switch_device:
+      name: Aqara MQTT Switch Device
+      selector:
+        device:
+          integration: mqtt
+
+    action_subtype:
+      name: Button Action
+
+      default: single_left
+      selector:
+        select:
+          options:
+            - single_left
+            - single_center
+            - single_right
+            - double_left
+            - double_right
+            - double_center
+            - single_left_center
+            - single_left_right
+            - single_center_right
+            - single_all
+
+    target_light:
+      name: Light to Toggle
+      selector:
+        target:
+          entity:
+            domain: light
+
+mode: restart
+
+trigger:
+  - platform: device
+    domain: mqtt
+    device_id: !input switch_device
+    type: action
+    subtype: !input action_subtype
+
+condition: []
+
+action:
+  - service: light.toggle
+    target: !input target_light

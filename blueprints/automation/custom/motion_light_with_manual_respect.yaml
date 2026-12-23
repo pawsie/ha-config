@@ -1,0 +1,118 @@
+blueprint:
+  name: Motion Light With Manual Respect
+  description: >
+    Turn on a light/switch when either of two motion sensors detects motion.
+    If the automation turned it on, it can turn it off after no motion.
+    If the light was already manually on, it will not turn it off.
+  domain: automation
+  input:
+    motion_sensor_1:
+      name: Motion sensor 1
+      selector:
+        entity:
+          domain: binary_sensor
+
+    motion_sensor_2:
+      name: Motion sensor 2
+      selector:
+        entity:
+          domain: binary_sensor
+
+    target_light:
+      name: Light / switch to control
+      selector:
+        entity:
+          domain:
+            - switch
+            - light
+
+    motion_helper:
+      name: Motion helper
+      description: Input boolean helper for this area.
+      selector:
+        entity:
+          domain: input_boolean
+
+    off_delay:
+      name: Off delay after both sensors clear
+      default: 300
+      selector:
+        number:
+          min: 0
+          max: 3600
+          unit_of_measurement: seconds
+
+    after_sunset_only:
+      name: Only turn on after sunset
+      default: false
+      selector:
+        boolean:
+
+mode: restart
+
+trigger:
+  - platform: state
+    entity_id: !input motion_sensor_1
+  - platform: state
+    entity_id: !input motion_sensor_2
+
+variables:
+  after_sunset_only: !input after_sunset_only
+
+action:
+  - choose:
+      # Motion detected: turn on only if light is currently off
+      - conditions:
+          - condition: or
+            conditions:
+              - condition: state
+                entity_id: !input motion_sensor_1
+                state: "on"
+              - condition: state
+                entity_id: !input motion_sensor_2
+                state: "on"
+          - condition: state
+            entity_id: !input target_light
+            state: "off"
+          - condition: template
+            value_template: >
+              {{ not after_sunset_only or is_state('sun.sun', 'below_horizon') }}
+        sequence:
+          - service: homeassistant.turn_on
+            target:
+              entity_id: !input target_light
+          - service: input_boolean.turn_on
+            target:
+              entity_id: !input motion_helper
+
+      # Both clear: turn off only if automation turned it on
+      - conditions:
+          - condition: state
+            entity_id: !input motion_sensor_1
+            state: "off"
+          - condition: state
+            entity_id: !input motion_sensor_2
+            state: "off"
+          - condition: state
+            entity_id: !input motion_helper
+            state: "on"
+        sequence:
+          - delay:
+              seconds: !input off_delay
+
+          - condition: state
+            entity_id: !input motion_sensor_1
+            state: "off"
+          - condition: state
+            entity_id: !input motion_sensor_2
+            state: "off"
+          - condition: state
+            entity_id: !input motion_helper
+            state: "on"
+
+          - service: homeassistant.turn_off
+            target:
+              entity_id: !input target_light
+          - service: input_boolean.turn_off
+            target:
+              entity_id: !input motion_helper

@@ -1,0 +1,140 @@
+fan:
+  - name: Living Room Inner Fan
+    unique_id: living_room_inner_fan
+
+    # Actual ON/OFF state comes from the physical wall relay
+    state: >
+      {{
+        is_state(
+          'switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan',
+          'on'
+        )
+      }}
+
+    # Speed is remembered separately in the helper
+    percentage: >
+      {{
+        ((states('input_number.inner_fan_speed') | int) / 6 * 100)
+        | round(0)
+      }}
+
+    direction: >
+      {{
+        'forward'
+        if is_state('input_boolean.inner_fan_reverse', 'on')
+        else 'reverse'
+      }}
+
+    # ON = restore mains power.
+    # The physical fan remembers its previous speed.
+    turn_on:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan
+
+    # OFF = cut mains power.
+    # Do NOT reset the speed helper.
+    turn_off:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan
+
+    # Speed commands still go through the existing RF speed script.
+    # Percentage 0 behaves as OFF without wiping remembered speed.
+    set_percentage:
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ percentage | int == 0 }}"
+            sequence:
+              - action: switch.turn_off
+                target:
+                  entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan
+
+        default:
+          - action: script.inner_fan_set_speed
+            data:
+              speed: >
+                {% set p = percentage | int %}
+                {% if p <= 17 %}1
+                {% elif p <= 34 %}2
+                {% elif p <= 50 %}3
+                {% elif p <= 67 %}4
+                {% elif p <= 84 %}5
+                {% else %}6
+                {% endif %}
+
+    set_direction:
+      - action: script.turn_on
+        target:
+          entity_id: script.inner_fan_reverse
+
+  - name: Living Room Outer Fan
+    unique_id: living_room_outer_fan
+
+    # Actual ON/OFF state comes from the physical wall relay
+    state: >
+      {{
+        is_state(
+          'switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan',
+          'on'
+        )
+      }}
+
+    # Speed is remembered separately in the helper
+    percentage: >
+      {{
+        ((states('input_number.outer_fan_speed') | int) / 6 * 100)
+        | round(0)
+      }}
+
+    direction: >
+      {{
+        'forward'
+        if is_state('input_boolean.outer_fan_reverse', 'on')
+        else 'reverse'
+      }}
+
+    # ON = restore mains power.
+    # The physical fan remembers its previous speed.
+    turn_on:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+
+    # OFF = cut mains power.
+    # Do NOT reset the speed helper.
+    turn_off:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+
+    # Speed commands still go through the existing RF speed script.
+    # Percentage 0 behaves as OFF without wiping remembered speed.
+    set_percentage:
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ percentage | int == 0 }}"
+            sequence:
+              - action: switch.turn_off
+                target:
+                  entity_id: switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+
+        default:
+          - action: script.outer_fan_set_speed
+            data:
+              speed: >
+                {% set p = percentage | int %}
+                {% if p <= 17 %}1
+                {% elif p <= 34 %}2
+                {% elif p <= 50 %}3
+                {% elif p <= 67 %}4
+                {% elif p <= 84 %}5
+                {% else %}6
+                {% endif %}
+
+    set_direction:
+      - action: script.turn_on
+        target:
+          entity_id: script.outer_fan_reverse

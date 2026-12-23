@@ -1,0 +1,2220 @@
+- id: '1759906270765'
+  alias: Notify paw phone when landing motion detected
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.cctv_landing_motion
+    from: 'off'
+    to: 'on'
+  conditions: []
+  actions:
+  - action: notify.mobile_app_paw_phone_14
+    metadata: {}
+    data:
+      message: Someone moving in 2nd floor landing!
+      title: Movement detected!
+  mode: single
+- id: '1771843675435'
+  alias: When gate doorbell pressed in day time, announce sonos
+  description: ''
+  triggers:
+  - entity_id: sensor.hikvision_outdoor_station_call_state
+    to: ringing
+    trigger: state
+  conditions:
+  - condition: time
+    after: 09:00:00
+    before: '23:00:00'
+  actions:
+  - action: script.sonos_announce_someone_pressed_gate_doorbell
+  mode: restart
+- id: '1773069541074'
+  alias: When gate door bell pressed, alert phones and telegram
+  description: ''
+  triggers:
+  - entity_id: sensor.hikvision_outdoor_station_call_state
+    to: ringing
+    trigger: state
+  conditions: []
+  actions:
+  - action: script.send_latest_gate_photo_to_telegram
+    metadata: {}
+    data: {}
+  - action: script.notify_paw_phone_with_doorbell_snapshot
+  - action: script.notify_jeff_phone_with_doorbell_snapshot
+  mode: restart
+- id: '1781621238576'
+  alias: En office fan
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: 3714e1b8cec1531d0c1981c082b3dede
+      fan_entity: fan.en_office_en_office_fan
+- id: '1782923378323'
+  alias: Inner Fan Switch single toggles 4/0, double toggles 0/2/4/6
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: 09118ffeab41a7d6a3e4396252f17416
+    type: action
+    subtype: single_left
+    trigger: device
+    id: single_left
+  - domain: mqtt
+    device_id: 09118ffeab41a7d6a3e4396252f17416
+    type: action
+    subtype: double_left
+    trigger: device
+    id: double_left
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: single_left
+      sequence:
+      - action: script.inner_fan_set_speed
+        data:
+          speed: "{% if states('input_number.inner_fan_speed') | int == 0 %}\n  4\n{%
+            else %}\n  0\n{% endif %}\n"
+    - conditions:
+      - condition: trigger
+        id: double_left
+      sequence:
+      - variables:
+          current: '{{ states(''input_number.inner_fan_speed'') | int }}'
+          next: "{% if current == 0 %}\n  2\n{% elif current == 2 %}\n  4\n{% elif
+            current == 4 %}\n  6\n{% else %}\n  0\n{% endif %}\n"
+      - action: script.inner_fan_set_speed
+        data:
+          speed: '{{ next }}'
+  mode: queued
+  max: 5
+- id: '1782923935720'
+  alias: Inner Fan switch control
+  description: ''
+  use_blueprint:
+    path: custom/rf_fan_switch.yaml
+    input:
+      switch_device: 09118ffeab41a7d6a3e4396252f17416
+      fan_speed_helper: input_number.inner_fan_speed
+      fan_set_speed_script: script.inner_fan_set_speed
+- id: '1782923989449'
+  alias: Outer fan switch control
+  description: ''
+  use_blueprint:
+    path: custom/rf_fan_switch.yaml
+    input:
+      switch_device: 09118ffeab41a7d6a3e4396252f17416
+      single_subtype: single_center
+      double_subtype: double_center
+      fan_speed_helper: input_number.outer_fan_speed
+      fan_set_speed_script: script.outer_fan_set_speed
+- id: '1783087135561'
+  alias: Arriving Home - Turn on outside lights
+  description: ''
+  triggers:
+  - entity_id: person.lynn
+    zone: zone.home
+    event: enter
+    trigger: zone
+  conditions:
+  - condition: sun
+    after: sunset
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: person.lynn
+      state: home
+  actions:
+  - target:
+      entity_id:
+      - null
+    action: switch.turn_on
+  mode: single
+- id: '1783095136719'
+  alias: 20 sign automation
+  description: ''
+  triggers:
+  - trigger: sun.sunset
+    options: {}
+    id: sunset
+  - trigger: time
+    at: '23:00:00'
+    id: end_time
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - sunset
+      sequence:
+      - action: switch.turn_on
+        metadata: {}
+        data: {}
+        target:
+          entity_id: switch.living_room_living_room_fans_switch_20_sign
+      - action: notify.send_message
+        metadata: {}
+        target:
+          entity_id: notify.en_iphone_pro_14
+        data:
+          message: 'Turning on 20 sign light '
+    - conditions:
+      - condition: trigger
+        id:
+        - end_time
+      sequence:
+      - action: switch.turn_off
+        metadata: {}
+        data: {}
+        target:
+          entity_id: switch.living_room_living_room_fans_switch_20_sign
+      - action: notify.send_message
+        metadata: {}
+        target:
+          entity_id: notify.en_iphone_pro_14
+        data:
+          message: 'Turning off 20 sign light '
+  mode: single
+- id: '1783227073238'
+  alias: Guest room fan switch single toggle double cycle automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: c4f82f2f959d9d7bbab9259d304083c1
+      button_position: right
+      fan_entity: fan.guest_room_guest_room_fan
+- id: '1783228203530'
+  alias: MBR ceiling fan single toggle double cycle automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: 03023e520edca9d2f9504637998a84ef
+      button_position: left
+      fan_entity: fan.mbr_ceiling_fan
+- id: '1783235753783'
+  alias: Stairs circle light 2-way automation
+  description: ''
+  use_blueprint:
+    path: custom/two_way_light.yaml
+    input:
+      control_switch: switch.dry_kitchen_first_floor_stairs_switch_stairs_circle_light_2_way
+      target_light: switch.landing_landing_right_switch_stairs_circle_light
+- id: '1783238661928'
+  alias: Bed frame LED 2-way automation
+  description: ''
+  use_blueprint:
+    path: custom/two_way_light.yaml
+    input:
+      control_switch: switch.mbr_mbr_bed_frame_right_switch_bed_frame_led_2_way
+      target_light: switch.mbr_mbr_bed_frame_left_switch_mbr_bed_frame_led
+- id: '1783240135300'
+  alias: MBR passage way 2-way light automation
+  description: ''
+  use_blueprint:
+    path: custom/two_way_light.yaml
+    input:
+      control_switch: switch.mbr_mbr_entrance_switch_mbr_passage_way_light_2_way
+      target_light: switch.mbr_mbr_right_switch_mbr_passageway_light
+- id: '1783245343036'
+  alias: Bed frame switches turn off MBR lights automation
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: 692621cf28dbb9e52c7da05cc947b2db
+    type: action
+    subtype: single_wireless
+    trigger: device
+  - domain: mqtt
+    device_id: 26faf4cf1201a832b68b187ae862eb4e
+    type: action
+    subtype: single_wireless
+    trigger: device
+  conditions: []
+  actions:
+  - action: homeassistant.turn_off
+    target:
+      entity_id: "{{\n  label_entities('Lighting')\n  | select('in', area_entities('mbr'))\n
+        \ | list\n}}\n"
+    data: {}
+  - action: homeassistant.turn_off
+    target:
+      entity_id: "{{\n  label_entities('socket')\n  | select('in', area_entities('mbr'))\n
+        \ | list\n}}\n"
+    data: {}
+  - action: media_player.media_stop
+    target:
+      area_id: mbr
+  mode: single
+- id: '1783432571839'
+  alias: 3rd floor stairs low light 2-way automation
+  description: ''
+  use_blueprint:
+    path: custom/two_way_light.yaml
+    input:
+      control_switch: switch.stairs_2_3_landing_left_switch_3rd_floor_stairs_low_light_2_way
+      target_light: switch.landing_low_lights_switch
+- id: '1783509924751'
+  alias: 3rd floor pendant 2-way automation
+  description: ''
+  use_blueprint:
+    path: custom/two_way_light.yaml
+    input:
+      control_switch: switch.pantry_3rd_floor_stairs_left_switch_stair_pendant_2_way
+      target_light: switch.landing_left_switch_3rd_floor_stairs_pendant
+- id: '1783518983484'
+  alias: En Office Wireless Switch scenes automation
+  description: ''
+  triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/En office | Wireless switch/action
+    payload: single_left
+    id: single_left
+  - trigger: mqtt
+    topic: zigbee2mqtt/En office | Wireless switch/action
+    payload: single_right
+    id: single_right
+  - trigger: mqtt
+    topic: zigbee2mqtt/En office | Wireless switch/action
+    payload: double_left
+    id: double_left
+  - trigger: mqtt
+    topic: zigbee2mqtt/En office | Wireless switch/action
+    payload: double_right
+    id: double_right
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: single_left
+      sequence:
+      - action: script.areas_all_off
+        data:
+          areas:
+          - en_office
+    - conditions:
+      - condition: trigger
+        id: single_right
+      sequence:
+      - choose:
+        - conditions:
+          - condition: sun
+            after: sunrise
+            before: sunset
+          sequence:
+          - action: scene.turn_on
+            target:
+              entity_id: scene.en_office_day
+        default:
+        - action: scene.turn_on
+          target:
+            entity_id: scene.en_office_night_mood
+    - conditions:
+      - condition: trigger
+        id:
+        - double_left
+        - double_right
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.en_office_night_bright
+  mode: restart
+- id: '1783520669459'
+  alias: MBR toilet turn all off automation
+  description: ''
+  use_blueprint:
+    path: custom/switch_area_off.yaml
+    input:
+      switch_entity: switch.mbr_toilet_mbr_toilet_left_switch_turn_all_off
+      areas:
+      - mbr_toilet
+      - mbr_wardrobe
+- id: '1783592595104'
+  alias: MBR bed frame left slider and wireless double click controls curtains
+  description: ''
+  use_blueprint:
+    path: custom/mbr_curtain_control.yaml
+    input:
+      controller: 692621cf28dbb9e52c7da05cc947b2db
+      day_curtain: cover.mbr_mbr_day_curtain
+      night_curtain: cover.mbr_mbr_night_curtain
+      side_curtain: cover.mbr_mbr_side_curtain
+- id: '1783593162881'
+  alias: MBR bed frame right slider and wireless double click controls curtains
+  description: ''
+  use_blueprint:
+    path: custom/mbr_curtain_control.yaml
+    input:
+      controller: 26faf4cf1201a832b68b187ae862eb4e
+      day_curtain: cover.mbr_mbr_day_curtain
+      night_curtain: cover.mbr_mbr_night_curtain
+      side_curtain: cover.mbr_mbr_side_curtain
+- id: '1783597265830'
+  alias: Jeff office fan automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: aedbccd420e4e8592d6d796e8e582760
+      button_position: right
+      fan_entity: fan.jeff_office_jeff_office_fan
+- id: '1783597965338'
+  alias: Jeff office | Fan light switch automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_light.yaml
+    input:
+      switch_device: aedbccd420e4e8592d6d796e8e582760
+      action_subtype: single_center
+      target_light:
+        entity_id: light.jeff_office_jeff_office_fan_light
+- id: '1783598065644'
+  alias: Jeff office | Switch off all
+  description: ''
+  use_blueprint:
+    path: custom/switch_area_off.yaml
+    input:
+      switch_entity: switch.jeff_office_right_switch_jeff_office_turn_off_all
+      areas:
+      - jeff_office
+- id: '1783667795289'
+  alias: Movie room fan automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: 1eae7faa9e61907bdf77e21e52aabd9e
+      button_position: left
+      fan_entity: fan.movie_room_ceiling_fan
+- id: '1783668958060'
+  alias: Kid study fan automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: 1fcef9f195b477533bb37e70908738bd
+      button_position: left
+      fan_entity: fan.kids_study_kids_study_fan_kids_study_ceiling_fan
+- id: '1783670632158'
+  alias: Jeff office | Wireless switch automations
+  description: ''
+  triggers:
+  - trigger: mqtt
+    id: single_left
+    options:
+      topic: zigbee2mqtt/Jeff office | Wireless switch/action
+      payload: single_left
+  - trigger: mqtt
+    id: single_right
+    options:
+      topic: zigbee2mqtt/Jeff office | Wireless switch/action
+      payload: single_right
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: single_left
+      sequence:
+      - action: script.areas_all_off
+        data:
+          areas:
+          - jeff_office
+    - conditions:
+      - condition: trigger
+        id: single_right
+      sequence:
+      - parallel:
+        - action: scene.turn_on
+          target:
+            entity_id: scene.jeff_office_chill
+        - sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.jeff_office_left_switch_jeff_office_main_lights
+          - delay:
+              milliseconds: 300
+          - action: switch.turn_off
+            target:
+              entity_id: switch.jeff_office_left_switch_jeff_office_main_lights
+          - delay:
+              milliseconds: 300
+          - action: switch.turn_on
+            target:
+              entity_id: switch.jeff_office_left_switch_jeff_office_main_lights
+          - delay:
+              milliseconds: 300
+          - action: switch.turn_off
+            target:
+              entity_id: switch.jeff_office_left_switch_jeff_office_main_lights
+          - delay:
+              milliseconds: 300
+          - action: switch.turn_on
+            target:
+              entity_id: switch.jeff_office_left_switch_jeff_office_main_lights
+          alias: Toggle main lights to become 3000k
+        - alias: Set sonos
+          sequence:
+          - action: media_player.volume_set
+            metadata: {}
+            target:
+              entity_id: media_player.jeff_office
+            data:
+              volume_level: 0.25
+          - action: media_player.shuffle_set
+            metadata: {}
+            target:
+              entity_id: media_player.jeff_office
+            data:
+              shuffle: true
+          - action: media_player.play_media
+            metadata: {}
+            target:
+              entity_id: media_player.jeff_office
+            data:
+              enqueue: play
+              media:
+                media_content_id: FV:2/77
+                media_content_type: favorite_item_id
+                metadata:
+                  title: Cafe Music Smooth Jazz Calm Morning Relaxing Jazz
+                  thumbnail: https://yt3.googleusercontent.com/1_qhD0f6dwJ47rKqg1P6HrxfGgxeFiT0PBYtg9xFpY1iWCkKi0JmOs50AuO67HuU6dWmvoofWfVZ7wJd=w544-h544-l90-rj
+                  media_class: album
+                  children_media_class:
+                  navigateIds:
+                  - {}
+                  - media_content_type: favorites
+                    media_content_id: ''
+                  - media_content_type: favorites_folder
+                    media_content_id: object.container.album.musicAlbum
+                  browse_entity_id: media_player.jeff_office
+  mode: restart
+- id: '1783862679949'
+  alias: Inner fan switch automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: 09118ffeab41a7d6a3e4396252f17416
+      button_position: left
+      fan_entity: fan.living_room_inner_fan
+      percentage: 83
+- id: '1783863181195'
+  alias: Outer fan switch automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: 09118ffeab41a7d6a3e4396252f17416
+      button_position: center
+      fan_entity: fan.living_room_outer_fan
+      percentage: 83
+- id: '1783935407664'
+  alias: Kids study wireless switch automation
+  description: ''
+  triggers:
+  - trigger: mqtt
+    id: single_left
+    options:
+      topic: zigbee2mqtt/Kids study | Wireless switch/action
+      payload: single_left
+  - trigger: mqtt
+    id: single_right
+    options:
+      topic: zigbee2mqtt/Kids study | Wireless switch/action
+      payload: single_right
+  - trigger: mqtt
+    id: double_left
+    options:
+      topic: zigbee2mqtt/Kids study | Wireless switch/action
+      payload: double_left
+  - trigger: mqtt
+    id: double_right
+    options:
+      topic: zigbee2mqtt/Kids study | Wireless switch/action
+      payload: double_right
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: single_left
+      sequence:
+      - action: script.areas_all_off
+        data:
+          areas:
+          - kids_study
+    - conditions:
+      - condition: trigger
+        id: single_right
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.studying_scene
+        data: {}
+  mode: single
+- id: '1784103647694'
+  alias: En office switch all off automation
+  description: ''
+  use_blueprint:
+    path: custom/switch_area_off.yaml
+    input:
+      switch_entity: switch.en_office_right_switch_right
+      areas:
+      - en_office
+- id: '1784107216659'
+  alias: En office fan light automation
+  description: ''
+  use_blueprint:
+    path: custom/two_way_light.yaml
+    input:
+      control_switch: switch.en_office_en_office_left_switch_fan_light
+      target_light: light.en_office_en_office_fan_fan_light
+- id: '1784209044545'
+  alias: Games room fan automation
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: 7066dcacba3ca2de57f922e2fe89c210
+      button_position: bottom
+      fan_entity: fan.games_room_games_room_fan
+- id: '1784210797972'
+  alias: 3rd floor balcony fan light automation
+  description: ''
+  use_blueprint:
+    path: custom/two_way_light.yaml
+    input:
+      control_switch: switch.balcony_3rd_floor_balcony_switch_right_x
+      target_light: light.balcony_3rd_floor_balcony_fan_3rd_floor_balcony_fan_light
+- id: '1784261954108'
+  alias: MBR entrance turn all off automation
+  description: ''
+  use_blueprint:
+    path: custom/switch_area_off.yaml
+    input:
+      switch_entity: switch.mbr_mbr_entrance_switch_mbr_turn_off_all
+      areas:
+      - mbr
+      - mbr_toilet
+      - mbr_wardrobe
+- id: '1784369157160'
+  alias: Decoupled Switches - Keep On and Notify
+  description: 'Monitor switches labelled "decoupled". Notify when they become unavailable
+    or turn off, and turn them back on whenever possible.
+
+    '
+  triggers:
+  - trigger: event
+    event_type: state_changed
+  - trigger: homeassistant
+    event: start
+    id: startup
+  conditions:
+  - condition: template
+    value_template: "{% if trigger.id | default('') == 'startup' %}\n  true\n{% else
+      %}\n  {% set entity = trigger.event.data.entity_id | default('') %}\n  {% set
+      new_state = trigger.event.data.new_state %}\n  {{\n    entity in label_entities('decoupled')\n
+      \   and entity.startswith('switch.')\n    and new_state is not none\n    and
+      new_state.state in ['off', 'unavailable', 'unknown']\n  }}\n{% endif %}\n"
+  actions:
+  - if:
+    - condition: template
+      value_template: '{{ trigger.id | default('''') == ''startup'' }}'
+    then:
+    - delay: 00:00:30
+  - variables:
+      affected_switches: "{{\n  label_entities('decoupled')\n  | select('match', '^switch\\.')\n
+        \ | select('in', states.switch | map(attribute='entity_id') | list)\n  | select('is_state',
+        ['off', 'unavailable', 'unknown'])\n  | list\n}}\n"
+      switches_to_turn_on: "{{\n  label_entities('decoupled')\n  | select('match',
+        '^switch\\.')\n  | select('is_state', 'off')\n  | list\n}}\n"
+      unavailable_switches: "{{\n  label_entities('decoupled')\n  | select('match',
+        '^switch\\.')\n  | select('is_state', ['unavailable', 'unknown'])\n  | list\n}}\n"
+  - condition: template
+    value_template: '{{ affected_switches | count > 0 }}'
+  - if:
+    - condition: template
+      value_template: '{{ switches_to_turn_on | count > 0 }}'
+    then:
+    - action: switch.turn_on
+      target:
+        entity_id: '{{ switches_to_turn_on }}'
+  - action: notify.mobile_app_paw_phone_14
+    data:
+      title: Decoupled switch warning
+      message: "{% if switches_to_turn_on | count > 0 %}\n  Turned back on:\n  {{
+        switches_to_turn_on | map('state_attr', 'friendly_name')\n     | reject('equalto',
+        none) | join(', ') }}.\n{% endif %}\n{% if unavailable_switches | count >
+        0 %}\n  Unavailable:\n  {{ unavailable_switches | map('state_attr', 'friendly_name')\n
+        \    | reject('equalto', none) | join(', ') }}.\n{% endif %}\n"
+      data:
+        tag: decoupled-switch-warning
+        group: decoupled-switches
+  mode: queued
+  max: 20
+- id: '1784371337079'
+  alias: Fan Light - Slider Control
+  description: Control fan light using Z1 Pro slider
+  triggers:
+  - trigger: device
+    device_id: 7066dcacba3ca2de57f922e2fe89c210
+    domain: mqtt
+    type: action
+    subtype: slider_up
+    id: up
+  - trigger: device
+    device_id: 7066dcacba3ca2de57f922e2fe89c210
+    domain: mqtt
+    type: action
+    subtype: slider_down
+    id: down
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: up
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.games_room_games_room_fan_light
+    - conditions:
+      - condition: trigger
+        id: down
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.games_room_games_room_fan_light
+  mode: single
+- id: '1784438861070'
+  alias: MBR Chill Scene automation
+  description: ''
+  triggers:
+  - trigger: switch.turned_on
+    target:
+      entity_id: switch.mbr_mbr_entrance_switch_mbr_chill_scene
+    options:
+      behavior: each
+      for: 00:00:00
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.mbr_mbr_entrance_switch_mbr_chill_scene
+  - delay:
+      milliseconds: 200
+  - if:
+    - condition: sun.is_up
+      options: {}
+    then:
+    - action: scene.turn_on
+      metadata: {}
+      target:
+        entity_id: scene.mbr_chill_day
+      data: {}
+    else:
+    - action: scene.turn_on
+      metadata: {}
+      target:
+        entity_id: scene.mbr_chill_night
+      data: {}
+  mode: single
+- id: '1784455649375'
+  alias: Kids bedroom heater auto off
+  description: ''
+  use_blueprint:
+    path: custom/switch_auto_off_timer.yaml
+    input:
+      switch_entity: switch.kids_bedroom_heater_switch
+- id: '1784455680666'
+  alias: Kids study heater auto off
+  description: ''
+  use_blueprint:
+    path: custom/switch_auto_off_timer.yaml
+    input:
+      switch_entity: switch.kids_study_heater_switch
+- id: '1784455736395'
+  alias: Powder room heater auto off
+  description: ''
+  use_blueprint:
+    path: custom/switch_auto_off_timer.yaml
+    input:
+      switch_entity: switch.powder_room_heater_switch
+- id: '1784455774318'
+  alias: MBR heater auto off
+  description: ''
+  use_blueprint:
+    path: custom/switch_auto_off_timer.yaml
+    input:
+      switch_entity: switch.mbr_toilet_heater_switch
+- id: '1784455808939'
+  alias: Games room bath tub heater auto off
+  description: ''
+  use_blueprint:
+    path: custom/switch_auto_off_timer.yaml
+    input:
+      switch_entity: switch.games_room_heater_switch
+- id: '1784456054222'
+  alias: Turn on heaters 5.30am weekdays
+  description: ''
+  use_blueprint:
+    path: custom/switch_auto_on.yaml
+    input:
+      switches:
+      - switch.kids_bedroom_heater_switch
+      - switch.kids_study_heater_switch
+      - switch.mbr_toilet_heater_switch
+      start_time: 05:30:00
+      weekdays:
+      - tue
+      - wed
+      - thu
+      - fri
+      - mon
+- id: '1784639107872'
+  alias: En office fan non decoupled
+  description: ''
+  use_blueprint:
+    path: custom/non_decoupled_fan_switch.yaml
+    input:
+      switch_device: 3714e1b8cec1531d0c1981c082b3dede
+      power_switch: switch.en_office_en_office_left_switch_fan
+      fan_entity: fan.en_office_en_office_fan
+      speed_helper: input_number.en_office_fan_speed
+- id: '1784968582047'
+  alias: Presence sensor powder room automation
+  description: ''
+  use_blueprint:
+    path: custom/presence_sensor_lights.yaml
+    input:
+      pir_sensor: binary_sensor.powder_room_presence_sensor_pir_detection
+      presence_sensor: binary_sensor.powder_room_presence_sensor_presence
+      target_switch: switch.powder_room_light_switch_left
+- id: '1785255453533'
+  alias: Landing wall switch and table lamp 2 way automation
+  description: ''
+  use_blueprint:
+    path: custom/two_way_light.yaml
+    input:
+      control_switch: switch.landing_right_switch_right
+      target_light: switch.landing_landing_table_lamp_switch_landing_table_lamp_switch_light
+- id: '1786081668332'
+  alias: Living Room Fan Physical Switch Sync
+  description: 'Keep living room RF fan helpers and speeds in sync with the physical
+    wall switches.
+
+    '
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan
+    - switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan
+    to:
+    - 'on'
+    - 'off'
+  actions:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: "{{\n  trigger.entity_id ==\n  'switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan'\n
+          \ and trigger.to_state.state == 'off'\n}}\n"
+      sequence:
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.inner_fan_speed
+        data:
+          value: 0
+    - conditions:
+      - condition: template
+        value_template: "{{\n  trigger.entity_id ==\n  'switch.living_room_living_room_fans_switch_living_room_fans_switch_inner_fan'\n
+          \ and trigger.to_state.state == 'on'\n}}\n"
+      sequence:
+      - delay:
+          milliseconds: 800
+      - action: remote.send_command
+        target:
+          entity_id: remote.rf_remote_living_room
+        data:
+          device: living_room_inner_fan
+          command: living_room_inner_fan_speed_4
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.inner_fan_speed
+        data:
+          value: 4
+    - conditions:
+      - condition: template
+        value_template: "{{\n  trigger.entity_id ==\n  'switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan'\n
+          \ and trigger.to_state.state == 'off'\n}}\n"
+      sequence:
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.outer_fan_speed
+        data:
+          value: 0
+    - conditions:
+      - condition: template
+        value_template: "{{\n  trigger.entity_id ==\n  'switch.living_room_living_room_fans_switch_living_room_fans_switch_outer_fan'\n
+          \ and trigger.to_state.state == 'on'\n}}\n"
+      sequence:
+      - delay:
+          milliseconds: 800
+      - action: remote.send_command
+        target:
+          entity_id: remote.rf_remote_living_room
+        data:
+          device: living_room_outer_fan
+          command: living_room_outer_fan_speed_4
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.outer_fan_speed
+        data:
+          value: 4
+  mode: parallel
+  max: 10
+- id: '1786455314236'
+  alias: Jeff office zemismart
+  description: ''
+  use_blueprint:
+    path: custom/zemismart_4_button.yaml
+    input:
+      controller: 7daec66500101b87716dbecdb5647048
+      button_1_single:
+      - action: script.paw_aircon_adjust_level
+        data:
+          climate_entity: climate.jeff_office
+          level_helper: input_number.jeff_office_aircon_level
+          direction: colder
+          remote_entity: remote.jeff_office_wi_fi_universal_remote
+          remote_device: aircon
+          command_medium: 21_fan3
+      button_1_double:
+      - action: remote.send_command
+        target:
+          entity_id: remote.jeff_office_wi_fi_universal_remote
+        data:
+          device: aircon
+          command: false
+      button_2_single:
+      - action: script.paw_aircon_adjust_level
+        data:
+          climate_entity: climate.jeff_office
+          level_helper: input_number.jeff_office_aircon_level
+          direction: warmer
+          remote_entity: remote.jeff_office_wi_fi_universal_remote
+          remote_device: aircon
+          command_medium: 21_fan3
+      button_2_double:
+      - action: remote.send_command
+        target:
+          entity_id: remote.jeff_office_wi_fi_universal_remote
+        data:
+          device: aircon
+          command: false
+      button_3_single:
+        action: script.toggle_non_decoupled_fan
+        data:
+          fan_entity: fan.jeff_office_jeff_office_fan
+          power_switch: switch.jeff_office_right_switch_jeff_office_fan
+          speed_helper: input_number.jeff_office_fan_speed
+          low_percentage: 40
+          medium_percentage: 70
+          high_percentage: 100
+          default_speed: 2
+      button_3_double:
+        action: script.cycle_non_decoupled_fan_speed
+        data:
+          fan_entity: fan.jeff_office_jeff_office_fan
+          power_switch: switch.jeff_office_right_switch_jeff_office_fan
+          speed_helper: input_number.jeff_office_fan_speed
+          low_percentage: 40
+          medium_percentage: 70
+          high_percentage: 100
+      button_4_single:
+        action: media_player.media_play_pause
+        target:
+          entity_id: media_player.jeff_office
+- id: '1786459561968'
+  alias: Jeff Office - Apply Aircon Level
+  triggers:
+  - trigger: state
+    entity_id: input_number.jeff_office_aircon_level
+  actions:
+  - variables:
+      level: '{{ states(''input_number.jeff_office_aircon_level'') | int(2) }}'
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ level == 1 }}'
+      sequence:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.jeff_office
+        data:
+          temperature: 18
+      - action: climate.set_fan_mode
+        target:
+          entity_id: climate.jeff_office
+        data:
+          fan_mode: '5'
+    - conditions:
+      - condition: template
+        value_template: '{{ level == 2 }}'
+      sequence:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.jeff_office
+        data:
+          temperature: 21
+      - action: climate.set_fan_mode
+        target:
+          entity_id: climate.jeff_office
+        data:
+          fan_mode: '3'
+    - conditions:
+      - condition: template
+        value_template: '{{ level == 3 }}'
+      sequence:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.jeff_office
+        data:
+          temperature: 24
+      - action: climate.set_fan_mode
+        target:
+          entity_id: climate.jeff_office
+        data:
+          fan_mode: '1'
+  mode: restart
+- id: '1786463102729'
+  alias: Jeff office 3 level aircon automation
+  description: ''
+  use_blueprint:
+    path: custom/aircon_3_level_controller.yaml
+    input:
+      climate_entity: climate.jeff_office
+      level_helper: input_number.jeff_office_aircon_level
+      remote_entity: remote.jeff_office_wi_fi_universal_remote
+- id: '1786536660500'
+  alias: En office zemismart switch automation
+  description: ''
+  use_blueprint:
+    path: custom/zemismart_4_button.yaml
+    input:
+      controller: 9d91ea9598cd7440817dfd7b399a141c
+      button_1_single:
+      - action: script.paw_aircon_adjust_level
+        data:
+          climate_entity: climate.aircon_en_office
+          level_helper: input_number.en_office_aircon_level
+          direction: colder
+          remote_entity: remote.en_office_wi_fi_universal_remote
+          remote_device: aircon
+          command_medium: 21_fan3
+      button_1_double:
+      - action: remote.send_command
+        target:
+          entity_id: remote.en_office_wi_fi_universal_remote
+        data:
+          device: aircon
+          command: false
+      button_2_single:
+      - action: script.paw_aircon_adjust_level
+        data:
+          climate_entity: climate.aircon_en_office
+          level_helper: input_number.en_office_aircon_level
+          direction: warmer
+          remote_entity: remote.en_office_wi_fi_universal_remote
+          remote_device: aircon
+          command_medium: 21_fan3
+      button_2_double:
+      - action: remote.send_command
+        target:
+          entity_id: remote.en_office_wi_fi_universal_remote
+        data:
+          device: aircon
+          command: false
+      button_3_single:
+      - action: script.toggle_non_decoupled_fan
+        data:
+          fan_entity: fan.en_office_en_office_fan
+          power_switch: switch.en_office_en_office_left_switch_fan
+          speed_helper: input_number.en_office_fan_speed
+          low_percentage: 40
+          medium_percentage: 70
+          high_percentage: 100
+          default_speed: 2
+      button_3_double:
+      - action: script.cycle_non_decoupled_fan_speed
+        data:
+          fan_entity: fan.en_office_en_office_fan
+          power_switch: switch.en_office_en_office_left_switch_fan
+          speed_helper: input_number.en_office_fan_speed
+          low_percentage: 40
+          medium_percentage: 70
+          high_percentage: 100
+      button_4_single:
+      - action: media_player.media_play_pause
+        target:
+          entity_id: media_player.en_office
+        data: {}
+- id: '1786546142512'
+  alias: En office aircon 3 level controller
+  description: ''
+  use_blueprint:
+    path: custom/aircon_3_level_controller.yaml
+    input:
+      climate_entity: climate.aircon_en_office
+      level_helper: input_number.en_office_aircon_level
+      remote_entity: remote.en_office_wi_fi_universal_remote
+      remote_device: aircon
+- id: '1787062922122'
+  alias: Switching on MBR heater activates bathing scene
+  description: ''
+  triggers:
+  - trigger: switch.turned_on
+    target:
+      entity_id: switch.mbr_toilet_heater_switch
+    options:
+      behavior: each
+      for: 00:00:00
+  conditions: []
+  actions:
+  - if:
+    - condition: time
+      before: 08:00:00
+      after: '22:00:00'
+    then:
+    - action: scene.turn_on
+      metadata: {}
+      target:
+        entity_id: scene.bathing_day
+      data: {}
+    else:
+    - action: scene.turn_on
+      metadata: {}
+      target:
+        entity_id: scene.mbr_bathing_day_night
+      data: {}
+  mode: single
+- id: '1787410823028'
+  alias: Fan switches on to Default settings
+  description: ''
+  triggers:
+  - trigger: switch.turned_on
+    target:
+      entity_id: switch.kids_bedroom_kids_bedroom_right_switch_kids_bedroom_switch_fan
+    options:
+      behavior: each
+      for: 00:00:00
+  conditions: []
+  actions:
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 500
+  - action: script.kids_bedroom_fan_default
+    metadata: {}
+    data: {}
+  mode: single
+- id: '1788491726048'
+  alias: Landing low lights - motion control
+  description: Controlled by 3F stairs, landing sensor and landing CCTV
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.3rd_floor_stairs_motion_sensor_occupancy
+    - binary_sensor.landing_motion_sensor_occupancy
+    - binary_sensor.cctv_landing_motion
+    to: 'on'
+    id: motion_on
+  - trigger: template
+    value_template: "{{\n  is_state('binary_sensor.3rd_floor_stairs_motion_sensor_occupancy',
+      'off')\n  and is_state('binary_sensor.landing_motion_sensor_occupancy', 'off')\n
+      \ and states('binary_sensor.cctv_landing_motion') in ['off', 'unavailable',
+      'unknown']\n}}\n"
+    for:
+      seconds: 15
+    id: all_clear
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: motion_on
+      - condition: state
+        entity_id: sun.sun
+        state: below_horizon
+        enabled: true
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.landing_low_lights_switch
+    - conditions:
+      - condition: trigger
+        id: all_clear
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.landing_low_lights_switch
+  mode: restart
+- id: '1788491741356'
+  alias: 3F stairs pendant - motion control
+  description: Controlled by 3F stairs motion sensor; suspended while 3F is in use
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.3rd_floor_stairs_motion_sensor_occupancy
+    to: 'on'
+    id: motion_on
+  - trigger: state
+    entity_id:
+    - binary_sensor.3rd_floor_stairs_motion_sensor_occupancy
+    to: 'off'
+    for:
+      seconds: 30
+    id: motion_off
+  conditions:
+  - condition: template
+    value_template: "{% set area_lights =\n  area_entities('ping_pong_area')\n  +
+      area_entities('movie_room')\n  + area_entities('balcony')\n  + area_entities('pantry')\n%}\n{%
+      set lighting = label_entities('lighting') %}\n{% set stair_lights = [\n  'switch.pantry_3rd_floor_stairs_left_switch_ping_pong_room_wall_lights',\n
+      \ 'switch.landing_left_switch_3rd_floor_stairs_pendant'\n] %}\n{{ expand(area_lights)\n
+      \  | selectattr('entity_id', 'in', lighting)\n   | rejectattr('entity_id', 'in',
+      stair_lights)\n   | selectattr('state', 'eq', 'on')\n   | list\n   | count ==
+      0 }}\n"
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: motion_on
+      - condition: or
+        conditions:
+        - condition: state
+          entity_id: sun.sun
+          state: below_horizon
+        - condition: numeric_state
+          entity_id: sensor.3rd_floor_stairs_motion_sensor_illuminance
+          below: 45
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.landing_left_switch_3rd_floor_stairs_pendant
+    - conditions:
+      - condition: trigger
+        id: motion_off
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.landing_left_switch_3rd_floor_stairs_pendant
+  mode: restart
+- id: '1788491764703'
+  alias: 3F marble lights - motion control
+  description: Controlled by 3F stairs motion sensor; suspended while 3F is in use
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.3rd_floor_stairs_motion_sensor_occupancy
+    to: 'on'
+    id: motion_on
+  - trigger: state
+    entity_id:
+    - binary_sensor.3rd_floor_stairs_motion_sensor_occupancy
+    to: 'off'
+    for:
+      seconds: 30
+    id: motion_off
+  conditions:
+  - condition: template
+    value_template: "{% set area_lights =\n  area_entities('ping_pong_area')\n  +
+      area_entities('movie_room')\n  + area_entities('balcony')\n  + area_entities('pantry')\n%}\n{%
+      set lighting = label_entities('lighting') %}\n{% set stair_lights = [\n  'switch.pantry_3rd_floor_stairs_left_switch_ping_pong_room_wall_lights',\n
+      \ 'switch.landing_left_switch_3rd_floor_stairs_pendant'\n] %}\n{{ expand(area_lights)\n
+      \  | selectattr('entity_id', 'in', lighting)\n   | rejectattr('entity_id', 'in',
+      stair_lights)\n   | selectattr('state', 'eq', 'on')\n   | list\n   | count ==
+      0 }}\n"
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: motion_on
+      - condition: or
+        conditions:
+        - condition: state
+          entity_id: sun.sun
+          state: below_horizon
+        - condition: numeric_state
+          entity_id: sensor.3rd_floor_stairs_motion_sensor_illuminance
+          below: 45
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.pantry_3rd_floor_stairs_left_switch_ping_pong_room_wall_lights
+    - conditions:
+      - condition: trigger
+        id: motion_off
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.pantry_3rd_floor_stairs_left_switch_ping_pong_room_wall_lights
+  mode: restart
+- id: '1788491779080'
+  alias: Landing table lamp - motion control
+  description: Landing motion/CCTV. Turns on at night or when landing is below 45
+    lx.
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.cctv_landing_motion
+    - binary_sensor.landing_motion_sensor_occupancy
+    to: 'on'
+    id: motion_on
+  - trigger: template
+    value_template: "{{\n  is_state('binary_sensor.landing_motion_sensor_occupancy',
+      'off')\n  and states('binary_sensor.cctv_landing_motion') in ['off', 'unavailable',
+      'unknown']\n}}\n"
+    for:
+      seconds: 15
+    id: all_clear
+  - trigger: state
+    entity_id: switch.landing_right_switch_right
+    to: 'on'
+    id: manual_on
+  - trigger: state
+    entity_id: switch.landing_right_switch_right
+    to: 'off'
+    id: manual_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - motion_on
+        - manual_on
+      - condition: or
+        conditions:
+        - condition: state
+          entity_id: sun.sun
+          state: below_horizon
+        - condition: numeric_state
+          entity_id: sensor.landing_motion_sensor_illuminance
+          below: 45
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.landing_landing_table_lamp_switch_landing_table_lamp_switch_light
+    - conditions:
+      - condition: trigger
+        id:
+        - all_clear
+        - manual_off
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.landing_landing_table_lamp_switch_landing_table_lamp_switch_light
+  mode: restart
+- id: '1788491797343'
+  alias: Stairs circle light - motion control
+  description: Controlled by 1F stairs, landing sensor and landing CCTV
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.first_floor_stairs_stairs_motion_sensor_occupancy
+    - binary_sensor.landing_motion_sensor_occupancy
+    - binary_sensor.cctv_landing_motion
+    to: 'on'
+    id: motion_on
+  - trigger: template
+    value_template: "{{\n  is_state('binary_sensor.first_floor_stairs_stairs_motion_sensor_occupancy',
+      'off')\n  and is_state('binary_sensor.landing_motion_sensor_occupancy', 'off')\n
+      \ and states('binary_sensor.cctv_landing_motion') in ['off', 'unavailable',
+      'unknown']\n}}\n"
+    for:
+      seconds: 30
+    id: all_clear
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: motion_on
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.landing_landing_right_switch_stairs_circle_light
+    - conditions:
+      - condition: trigger
+        id: all_clear
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.landing_landing_right_switch_stairs_circle_light
+  mode: restart
+- id: '1788688687993'
+  alias: Dining Table Car porch Zemismart switch automation
+  description: 'Button 1: car porch light. Button 1 double: garden lights. Button
+    2: both fans. Button 2 double: cycle both fan speeds. Button 3 double: activate
+    gate relay. Button 4 double: open small gate
+
+    '
+  triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 1_single
+    id: button_1_single
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 1_double
+    id: button_1_double
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 2_single
+    id: button_2_single
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 2_double
+    id: button_2_double
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 3_double
+    id: button_3_double
+  - trigger: mqtt
+    id: button_4_double
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 4_double
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: button_1_single
+      sequence:
+      - action: switch.toggle
+        target:
+          entity_id: switch.car_porch_living_room_car_porch_switch_car_porch_light
+    - conditions:
+      - condition: trigger
+        id: button_1_double
+      sequence:
+      - if:
+        - condition: or
+          conditions:
+          - condition: state
+            entity_id: switch.living_room_living_room_outdoor_lights_switch_car_porch_plant_spike_lights
+            state: 'on'
+          - condition: state
+            entity_id: switch.living_room_living_room_outdoor_lights_switch_side_porch_lights
+            state: 'on'
+          - condition: state
+            entity_id: switch.living_room_living_room_outdoor_lights_switch_side_porch_plant_lights
+            state: 'on'
+        then:
+        - action: switch.turn_off
+          target:
+            entity_id:
+            - switch.living_room_living_room_outdoor_lights_switch_car_porch_plant_spike_lights
+            - switch.living_room_living_room_outdoor_lights_switch_side_porch_lights
+            - switch.living_room_living_room_outdoor_lights_switch_side_porch_plant_lights
+        else:
+        - action: switch.turn_on
+          target:
+            entity_id:
+            - switch.living_room_living_room_outdoor_lights_switch_car_porch_plant_spike_lights
+            - switch.living_room_living_room_outdoor_lights_switch_side_porch_lights
+            - switch.living_room_living_room_outdoor_lights_switch_side_porch_plant_lights
+    - conditions:
+      - condition: trigger
+        id: button_2_single
+      sequence:
+      - if:
+        - condition: state
+          entity_id: switch.car_porch_living_room_car_porch_switch_left_fan
+          state: 'on'
+        - condition: state
+          entity_id: switch.car_porch_living_room_car_porch_switch_right_fan
+          state: 'on'
+        then:
+        - action: switch.turn_off
+          target:
+            entity_id:
+            - switch.car_porch_living_room_car_porch_switch_left_fan
+            - switch.car_porch_living_room_car_porch_switch_right_fan
+        else:
+        - if:
+          - condition: state
+            entity_id: switch.car_porch_living_room_car_porch_switch_left_fan
+            state: 'off'
+          then:
+          - action: script.toggle_non_decoupled_fan
+            data:
+              fan_entity: fan.car_porch_left_fan
+              power_switch: switch.car_porch_living_room_car_porch_switch_left_fan
+              speed_helper: input_number.car_porch_left_fan_speed
+              low_percentage: 40
+              medium_percentage: 70
+              high_percentage: 100
+              default_speed: 2
+        - if:
+          - condition: state
+            entity_id: switch.car_porch_living_room_car_porch_switch_right_fan
+            state: 'off'
+          then:
+          - action: script.toggle_non_decoupled_fan
+            data:
+              fan_entity: fan.car_porch_right_fan
+              power_switch: switch.car_porch_living_room_car_porch_switch_right_fan
+              speed_helper: input_number.car_porch_right_fan_speed
+              low_percentage: 40
+              medium_percentage: 70
+              high_percentage: 100
+              default_speed: 2
+    - conditions:
+      - condition: trigger
+        id: button_2_double
+      sequence:
+      - action: script.cycle_non_decoupled_fan_speed
+        data:
+          fan_entity: fan.car_porch_left_fan
+          power_switch: switch.car_porch_living_room_car_porch_switch_left_fan
+          speed_helper: input_number.car_porch_left_fan_speed
+          low_percentage: 40
+          medium_percentage: 70
+          high_percentage: 100
+      - action: script.cycle_non_decoupled_fan_speed
+        data:
+          fan_entity: fan.car_porch_right_fan
+          power_switch: switch.car_porch_living_room_car_porch_switch_right_fan
+          speed_helper: input_number.car_porch_right_fan_speed
+          low_percentage: 40
+          medium_percentage: 70
+          high_percentage: 100
+    - conditions:
+      - condition: trigger
+        id: button_3_double
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.gate_doorbell_door_1_relay
+      - delay:
+          seconds: 0.5
+      - action: switch.turn_off
+        target:
+          entity_id: switch.gate_doorbell_door_1_relay
+    - conditions:
+      - condition: trigger
+        id: button_4_double
+      sequence:
+      - action: remote.send_command
+        data:
+          device: small_gate
+          command: open
+        target:
+          entity_id: remote.rf_remote_living_room
+  mode: restart
+  max: 10
+- id: '1788862988166'
+  alias: 3rd floor balcony Zemismart switch
+  description: Controls the balcony fan and lights
+  triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/3rd floor balcony | Wireless Zemismart switch
+    value_template: '{{ value_json.action }}'
+    payload: 1_single
+    id: fan_toggle
+  - trigger: mqtt
+    topic: zigbee2mqtt/3rd floor balcony | Wireless Zemismart switch
+    value_template: '{{ value_json.action }}'
+    payload: 1_double
+    id: fan_cycle
+  - trigger: mqtt
+    topic: zigbee2mqtt/3rd floor balcony | Wireless Zemismart switch
+    value_template: '{{ value_json.action }}'
+    payload: 2_single
+    id: fan_light_toggle
+  - trigger: mqtt
+    topic: zigbee2mqtt/3rd floor balcony | Wireless Zemismart switch
+    value_template: '{{ value_json.action }}'
+    payload: 3_single
+    id: main_light_toggle
+  - trigger: mqtt
+    topic: zigbee2mqtt/3rd floor balcony | Wireless Zemismart switch
+    value_template: '{{ value_json.action }}'
+    payload: 4_single
+    id: plant_lights_toggle
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: fan_toggle
+      sequence:
+      - if:
+        - condition: state
+          entity_id: fan.balcony_3rd_floor_balcony_fan
+          state: 'on'
+        then:
+        - action: fan.turn_off
+          target:
+            entity_id: fan.balcony_3rd_floor_balcony_fan
+        else:
+        - action: fan.turn_on
+          metadata: {}
+          target:
+            entity_id: fan.balcony_3rd_floor_balcony_fan
+          data: {}
+        - action: fan.set_percentage
+          target:
+            entity_id: fan.balcony_3rd_floor_balcony_fan
+          data:
+            percentage: 70
+    - conditions:
+      - condition: trigger
+        id: fan_cycle
+      sequence:
+      - variables:
+          next_speed: "{% if is_state('fan.balcony_3rd_floor_balcony_fan', 'off')
+            %}\n  1\n{% else %}\n  {% set current =\n    state_attr(\n      'fan.balcony_3rd_floor_balcony_fan',\n
+            \     'percentage'\n    ) | int(0) %}\n  {% if current < 55 %}\n    2\n
+            \ {% elif current < 85 %}\n    3\n  {% else %}\n    1\n  {% endif %}\n{%
+            endif %}\n"
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.3rd_floor_balcony_fan_speed
+        data:
+          value: '{{ next_speed | int }}'
+      - action: fan.set_percentage
+        target:
+          entity_id: fan.balcony_3rd_floor_balcony_fan
+        data:
+          percentage: '{% set levels = {1: 40, 2: 70, 3: 100} %} {{ levels[next_speed
+            | int] }}
+
+            '
+    - conditions:
+      - condition: trigger
+        id: fan_light_toggle
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.balcony_3rd_floor_balcony_fan_3rd_floor_balcony_fan_light
+    - conditions:
+      - condition: trigger
+        id: main_light_toggle
+      sequence:
+      - action: switch.toggle
+        target:
+          entity_id: switch.balcony_3rd_floor_balcony_switch_3rd_floor_balcony_light
+      - action: switch.toggle
+        target:
+          entity_id: switch.3rd_floor_balcony_plant_lights_plug
+      - action: switch.toggle
+        data: {}
+        target:
+          entity_id: switch.3rd_floor_balcony_floor_lamp_plug
+    - conditions:
+      - condition: trigger
+        id: plant_lights_toggle
+      sequence:
+      - action: media_player.media_play_pause
+        metadata: {}
+        target:
+          entity_id: media_player.sonos_roam
+        data: {}
+  mode: queued
+  max: 10
+- id: '1788872770160'
+  alias: Gate activated notification
+  description: Detects RF gate buttons or Hikvision door-unlock activation
+  triggers:
+  - trigger: event
+    event_type: sonoff.remote
+    event_data:
+      entity_id: remote.rfbridge433_sonoff_10028b30de
+      command: 1
+    id: red_button
+  - trigger: event
+    event_type: sonoff.remote
+    event_data:
+      entity_id: remote.rfbridge433_sonoff_10028b30de
+      command: 2
+    id: green_button
+  - domain: mqtt
+    device_id: ac4b8afb9387cb55d5684091fc7b4a77
+    type: door open
+    subtype: door 0
+    trigger: device
+    id: hikvision_relay
+  conditions: []
+  actions:
+  - variables:
+      activation_source: "{% if trigger.id == 'green_button' %}\n  Green gate button\n{%
+        elif trigger.id == 'red_button' %}\n  Red gate button\n{% else %}\n  Hikvision
+        intercom\n{% endif %}\n"
+  - action: persistent_notification.create
+    data:
+      notification_id: gate_activated
+      title: Gate activated
+      message: '{{ activation_source | trim }} was activated at {{ now().strftime(''%H:%M:%S'')
+        }}.
+
+        '
+  - event: gate_activated
+    event_data:
+      source: '{{ activation_source | trim }}'
+  - delay:
+      seconds: 2
+  mode: single
+  max_exceeded: silent
+- id: '1788879170762'
+  alias: Welcome home dancing outdoor lights
+  description: Ripples outdoor lights without interrupting lights already in use
+  triggers:
+  - trigger: event
+    event_type: gate_activated
+  conditions:
+  - condition: sun
+    after: sunset
+    before: sunrise
+  actions:
+  - variables:
+      all_outdoor: "{{\n  intersect(\n    label_entities('Outdoor'),\n    floor_entities('first_floor')\n
+        \   + floor_entities('2nd_floor')\n    + floor_entities('3rd_floor')\n  )\n}}\n"
+      originally_off: "{{\n  intersect(\n    label_entities('Outdoor'),\n    floor_entities('first_floor')\n
+        \   + floor_entities('2nd_floor')\n    + floor_entities('3rd_floor')\n  )\n
+        \ | select('is_state', 'off')\n  | list\n}}\n"
+      first_floor_off: "{{\n  intersect(\n    label_entities('Outdoor'),\n    floor_entities('first_floor')\n
+        \ )\n  | select('is_state', 'off')\n  | list\n}}\n"
+      second_floor_off: "{{\n  intersect(\n    label_entities('Outdoor'),\n    floor_entities('2nd_floor')\n
+        \ )\n  | select('is_state', 'off')\n  | list\n}}\n"
+      third_floor_off: "{{\n  intersect(\n    label_entities('Outdoor'),\n    floor_entities('3rd_floor')\n
+        \ )\n  | select('is_state', 'off')\n  | list\n}}\n"
+  - if:
+    - condition: template
+      value_template: '{{ first_floor_off | count > 0 }}'
+    then:
+    - action: homeassistant.turn_on
+      target:
+        entity_id: '{{ first_floor_off }}'
+    - delay:
+        milliseconds: 450
+    - action: homeassistant.turn_off
+      target:
+        entity_id: '{{ first_floor_off }}'
+  - if:
+    - condition: template
+      value_template: '{{ second_floor_off | count > 0 }}'
+    then:
+    - action: homeassistant.turn_on
+      target:
+        entity_id: '{{ second_floor_off }}'
+    - delay:
+        milliseconds: 450
+    - action: homeassistant.turn_off
+      target:
+        entity_id: '{{ second_floor_off }}'
+  - if:
+    - condition: template
+      value_template: '{{ third_floor_off | count > 0 }}'
+    then:
+    - action: homeassistant.turn_on
+      target:
+        entity_id: '{{ third_floor_off }}'
+    - delay:
+        milliseconds: 450
+    - action: homeassistant.turn_off
+      target:
+        entity_id: '{{ third_floor_off }}'
+  - delay:
+      milliseconds: 250
+  - action: homeassistant.turn_on
+    target:
+      entity_id: '{{ all_outdoor }}'
+  - delay:
+      minutes: 0.5
+  - if:
+    - condition: template
+      value_template: '{{ originally_off | count > 0 }}'
+    then:
+    - action: homeassistant.turn_off
+      target:
+        entity_id: '{{ originally_off }}'
+  mode: single
+  max_exceeded: silent
+- id: '1788885545048'
+  alias: Kyler pelmet light off at 1am
+  description: Turns off Kyler's pelmet light every night at 1am
+  triggers:
+  - trigger: time
+    at: 01:00:00
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.kids_bedroom_kids_bedroom_right_switch_kids_bedroom_switch_pelmet_light
+  mode: single
+- id: '1788928262971'
+  alias: 3rd floor balcony decoupled fan switch automation (single toggle double cycle)
+  description: ''
+  use_blueprint:
+    path: custom/fan_switch.yaml
+    input:
+      switch_device: c1292af8e260ac883f25314dc381b0b8
+      fan_entity: fan.balcony_3rd_floor_balcony_fan
+- id: '1788939536282'
+  alias: Dining Table Car porch Zemismart switch automation Buttons 124
+  description: 'Button 1: car porch light. Button 1 double: garden lights. Button
+    2: both fans. Button 2 double: cycle both fan speeds. Button 4 double: open small
+    gate.
+
+    '
+  triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 1_single
+    id: button_1_single
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 1_double
+    id: button_1_double
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 2_single
+    id: button_2_single
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 2_double
+    id: button_2_double
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 4_double
+    id: button_4_double
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: button_1_single
+      sequence:
+      - action: switch.toggle
+        target:
+          entity_id: switch.car_porch_living_room_car_porch_switch_car_porch_light
+    - conditions:
+      - condition: trigger
+        id: button_1_double
+      sequence:
+      - if:
+        - condition: or
+          conditions:
+          - condition: state
+            entity_id: switch.living_room_living_room_outdoor_lights_switch_car_porch_plant_spike_lights
+            state: 'on'
+          - condition: state
+            entity_id: switch.living_room_living_room_outdoor_lights_switch_side_porch_lights
+            state: 'on'
+          - condition: state
+            entity_id: switch.living_room_living_room_outdoor_lights_switch_side_porch_plant_lights
+            state: 'on'
+        then:
+        - action: switch.turn_off
+          target:
+            entity_id:
+            - switch.living_room_living_room_outdoor_lights_switch_car_porch_plant_spike_lights
+            - switch.living_room_living_room_outdoor_lights_switch_side_porch_lights
+            - switch.living_room_living_room_outdoor_lights_switch_side_porch_plant_lights
+        else:
+        - action: switch.turn_on
+          target:
+            entity_id:
+            - switch.living_room_living_room_outdoor_lights_switch_car_porch_plant_spike_lights
+            - switch.living_room_living_room_outdoor_lights_switch_side_porch_lights
+            - switch.living_room_living_room_outdoor_lights_switch_side_porch_plant_lights
+    - conditions:
+      - condition: trigger
+        id: button_2_single
+      sequence:
+      - if:
+        - condition: state
+          entity_id: switch.car_porch_living_room_car_porch_switch_left_fan
+          state: 'on'
+        - condition: state
+          entity_id: switch.car_porch_living_room_car_porch_switch_right_fan
+          state: 'on'
+        then:
+        - action: switch.turn_off
+          target:
+            entity_id:
+            - switch.car_porch_living_room_car_porch_switch_left_fan
+            - switch.car_porch_living_room_car_porch_switch_right_fan
+        else:
+        - if:
+          - condition: state
+            entity_id: switch.car_porch_living_room_car_porch_switch_left_fan
+            state: 'off'
+          then:
+          - action: script.toggle_non_decoupled_fan
+            data:
+              fan_entity: fan.car_porch_left_fan
+              power_switch: switch.car_porch_living_room_car_porch_switch_left_fan
+              speed_helper: input_number.car_porch_left_fan_speed
+              low_percentage: 40
+              medium_percentage: 70
+              high_percentage: 100
+              default_speed: 2
+        - if:
+          - condition: state
+            entity_id: switch.car_porch_living_room_car_porch_switch_right_fan
+            state: 'off'
+          then:
+          - action: script.toggle_non_decoupled_fan
+            data:
+              fan_entity: fan.car_porch_right_fan
+              power_switch: switch.car_porch_living_room_car_porch_switch_right_fan
+              speed_helper: input_number.car_porch_right_fan_speed
+              low_percentage: 40
+              medium_percentage: 70
+              high_percentage: 100
+              default_speed: 2
+    - conditions:
+      - condition: trigger
+        id: button_2_double
+      sequence:
+      - action: script.cycle_non_decoupled_fan_speed
+        data:
+          fan_entity: fan.car_porch_left_fan
+          power_switch: switch.car_porch_living_room_car_porch_switch_left_fan
+          speed_helper: input_number.car_porch_left_fan_speed
+          low_percentage: 40
+          medium_percentage: 70
+          high_percentage: 100
+      - action: script.cycle_non_decoupled_fan_speed
+        data:
+          fan_entity: fan.car_porch_right_fan
+          power_switch: switch.car_porch_living_room_car_porch_switch_right_fan
+          speed_helper: input_number.car_porch_right_fan_speed
+          low_percentage: 40
+          medium_percentage: 70
+          high_percentage: 100
+    - conditions:
+      - condition: trigger
+        id: button_4_double
+      sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.rf_remote_living_room
+        data:
+          device: small_gate
+          command: open
+  mode: parallel
+  max: 10
+- id: '1788939566177'
+  alias: Dining Table Zemismart - Main Gate
+  triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/Living room | Dining Table Zemismart Switch
+    value_template: '{{ value_json.action }}'
+    payload: 3_double
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.hikvision_outdoor_station_door_1_relay
+  - delay:
+      milliseconds: 500
+  - action: switch.turn_off
+    target:
+      entity_id: switch.hikvision_outdoor_station_door_1_relay
+  - delay:
+      seconds: 1
+  mode: single
+- id: '1789096906757'
+  alias: MBR Toilet Zemismart automation
+  description: ''
+  use_blueprint:
+    path: custom/zemismart_4_button.yaml
+    input:
+      controller: 2077b51cd6d76b18a51844784824238f
+      button_1_single:
+      - if:
+        - condition: time
+          after: '22:00:00'
+          before: 08:00:00
+          weekday:
+          - mon
+          - tue
+          - wed
+          - thu
+          - fri
+          - sat
+          - sun
+        then:
+        - action: scene.turn_on
+          metadata: {}
+          target:
+            entity_id: scene.bathing_day
+          data: {}
+        else:
+        - action: scene.turn_on
+          metadata: {}
+          data: {}
+          target:
+            entity_id: scene.mbr_toilet_bathing_day_class95_aircon
+- id: '1790255343651'
+  alias: Games room switch activate mahjong scene
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: 7066dcacba3ca2de57f922e2fe89c210
+    type: action
+    subtype: single_wireless
+    trigger: device
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.mahjong
+    data: {}
+  mode: single
+- id: '1792211829204'
+  alias: Switch off ventilator after x min
+  description: ''
+  use_blueprint:
+    path: custom/switch_auto_off_timer.yaml
+    input:
+      switch_entity: switch.powder_room_light_switch_right
+      delay_minutes: 20
+- id: '1792212692021'
+  alias: MBR Wardrobe Aqara Button - AC Toggle
+  description: Toggle wardrobe aircon using Aqara wireless button
+  triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/MBR Wardrobe | Aqara wireless single button
+    value_template: '{{ value_json.action }}'
+    payload: single
+  actions:
+  - action: climate.toggle
+    target:
+      entity_id: climate.mrb_walk_in
+    data: {}
+  mode: single
+- id: '1792214344048'
+  alias: MBR Wardrobe | Wireless switch automations
+  description: ''
+  triggers:
+  - trigger: mqtt
+    id: single_left
+    options:
+      topic: zigbee2mqtt/MBR Toilet | Wireless Switch/action
+      payload: single_left
+    alias: Single Left
+  - trigger: mqtt
+    id: single_right
+    options:
+      topic: zigbee2mqtt/MBR Toilet | Wireless Switch/action
+      payload: single_right
+    alias: Single Right
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: single_left
+      sequence:
+      - action: script.areas_all_off
+        data:
+          areas:
+          - mbr_toilet
+          - mbr_wardrobe
+    - conditions:
+      - condition: trigger
+        id: single_right
+      sequence:
+      - parallel:
+        - action: switch.turn_on
+          metadata: {}
+          target:
+            entity_id: switch.aircon_mbr_walk_in_power
+          data: {}
+          alias: Turn on aircon
+        - if:
+          - condition: time
+            before: 08:00:00
+            after: '22:00:00'
+          then:
+          - action: scene.turn_on
+            metadata: {}
+            target:
+              entity_id: scene.bathing_day
+            data: {}
+          else:
+          - action: scene.turn_on
+            metadata: {}
+            target:
+              entity_id: scene.mbr_bathing_day_night
+            data: {}
+          alias: Turn on morning/day bathing scenes
+          enabled: false
+        - action: switch.turn_on
+          metadata: {}
+          target:
+            entity_id: switch.mbr_toilet_heater_switch
+          data: {}
+  mode: restart
+- id: '1792216735892'
+  alias: MBR Wardrobe | Lighting scene
+  description: ''
+  triggers:
+  - trigger: switch.turned_on
+    target:
+      entity_id: switch.mbr_toilet_mbr_toilet_left_switch_scene
+    options:
+      behavior: each
+      for: 00:00:00
+  conditions: []
+  actions:
+  - if:
+    - condition: time
+      before: 08:00:00
+      after: '22:00:00'
+    then:
+    - action: scene.turn_on
+      metadata: {}
+      target:
+        entity_id: scene.bathing_day
+      data: {}
+    else:
+    - action: scene.turn_on
+      metadata: {}
+      target:
+        entity_id: scene.mbr_bathing_day_night
+      data: {}
+  mode: single
+- id: '1792222815128'
+  alias: Kids bedroom wireless switch
+  description: ''
+  triggers:
+  - trigger: mqtt
+    id: single_left
+    topic: zigbee2mqtt/Kids bedroom | Wireless Switch/action
+    payload: single_left
+  - trigger: mqtt
+    id: single_right
+    topic: zigbee2mqtt/Kids bedroom | Wireless Switch/action
+    payload: single_right
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: single_left
+      sequence:
+      - if:
+        - condition: sun
+          after: sunset
+          before: sunrise
+        then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.kids_bedroom_kids_bedroom_right_switch_kids_bedroom_switch_pelmet_light
+      - action: scene.turn_on
+        target:
+          entity_id: scene.bedtime
+    - conditions:
+      - condition: trigger
+        id: single_right
+      sequence:
+      - action: script.areas_all_off
+        data:
+          areas:
+          - kids_bedroom
+  mode: restart
+- id: '1792243070332'
+  alias: Kids Bedroom - Bedtime Sync and Pelmet Light
+  description: Sync aircon preset and turn on pelmet light after sunset
+  triggers:
+  - trigger: state
+    entity_id: scene.bedtime
+  conditions: []
+  actions:
+  - action: input_select.select_option
+    target:
+      entity_id: input_select.kids_bedroom_aircon_preset
+    data:
+      option: '21'
+  - if:
+    - condition: sun
+      after: sunset
+      before: sunrise
+    then:
+    - action: light.turn_on
+      target:
+        entity_id: light.kids_bedroom_pelmet
+  mode: restart
+- id: kids_bedroom_aircon_ir_on_preset_change
+  alias: Kids Bedroom Aircon - IR on Preset Change
+  triggers:
+  - trigger: state
+    entity_id: input_select.kids_bedroom_aircon_preset
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.to_state.state in [''18'', ''21'', ''24'', ''27'',
+      ''Off''] }}'
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: "{{ 'script.kids_bedroom_aircon_ir_off' if trigger.to_state.state
+        == 'Off'\n   else 'script.kids_bedroom_aircon_ir_' ~ trigger.to_state.state
+        }}"
+  mode: queued
+- id: kids_bedroom_aircon_ir_on_preset_change
+  alias: Kids Bedroom Aircon - IR on Preset Change
+  triggers:
+  - trigger: state
+    entity_id: input_select.kids_bedroom_aircon_preset
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.to_state.state in [''18'', ''21'', ''24'', ''27'',
+      ''Off''] }}'
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: "{{ 'script.kids_bedroom_aircon_ir_off' if trigger.to_state.state
+        == 'Off'\n   else 'script.kids_bedroom_aircon_ir_' ~ trigger.to_state.state
+        }}"
+  mode: queued
+- id: kids_bedroom_aircon_ir_on_preset_change
+  alias: Kids Bedroom Aircon - IR on Preset Change
+  mode: queued
+  triggers:
+  - trigger: state
+    entity_id: input_select.kids_bedroom_aircon_preset
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.to_state.state in [''18'', ''21'', ''24'', ''27'',
+      ''Off''] }}'
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: "{{ 'script.kids_bedroom_aircon_ir_off' if trigger.to_state.state
+        == 'Off'\n   else 'script.kids_bedroom_aircon_ir_' ~ trigger.to_state.state
+        }}"
